@@ -38,7 +38,7 @@ export const companies: Company[] = [
     image: '/work/landr.webp',
     filter: 'product',
     summary:
-      'Roadmaps for the core platform and mobile, collaboration tools and growth. LANDR Studio, Mastering and Mastering Plugin Pro, the mobile app and collaboration tools, ReHance, the Vocal Plugin Bundle, Stems, Sampler, Chromatic, Composer, Synth X, FX Suite, and LANDR Network, a marketplace I designed and launched.',
+      'Roadmaps for the core platform and mobile, collaboration tools and growth. LANDR Studio, Mastering and Mastering Plugin Pro, the mobile app and collaboration tools, ReHance, the Vocal Plugin Bundle, Stems, Sampler, Chromatic, Blueprints and Layers, Composer, Synth X, FX Suite, and LANDR Network, a marketplace I designed and launched.',
     intro:
       'I lead product at LANDR, the market leader in AI-powered cloud mastering for musicians and audio professionals.',
     body: [
@@ -54,6 +54,8 @@ export const companies: Company[] = [
       { name: 'Stems', blurb: 'An audio separation tool that turns any audio file into cleanly separated stems for remixing, sampling and production.', image: '/work/landr-stems.webp', url: 'https://www.landr.com/plugins/landr-stems' },
       { name: 'Sampler', blurb: 'A sample manager and instrument plugin that searches your own library for the right sound, with waveform editing and a built-in keyboard.', image: '/work/landr-sampler.webp', url: 'https://www.landr.com/plugins/landr-sampler' },
       { name: 'Chromatic', blurb: 'A sampler and instrument plugin that turns playable loops into finished parts.', image: '/work/landr-chromatic.webp', url: 'https://www.landr.com/plugins/chromatic' },
+      { name: 'Blueprints', blurb: 'A songwriting assistant that generates multitrack, structured song starters you steer by genre, vocal style, instrumentation, lyrics and reference audio. In closed beta.', url: 'https://www.soundonsound.com/news/blueprints-layers-landr' },
+      { name: 'Layers', blurb: 'An AI co-producer that listens to your track and generates mix-ready drums, bass, instrumentals and textures that fit its key, timing and structure. In public beta.', image: '/work/landr-layers.webp', url: 'https://www.landr.com/plugins/landr-layers' },
       { name: 'Composer', blurb: 'An AI chord progression generator for writing melodies, basslines and arpeggios, synced to your DAW.', image: '/work/landr-composer.webp', url: 'https://www.landr.com/plugins/landr-composer' },
       { name: 'Synth X', blurb: 'A software synthesizer for sound design, with dual oscillators, filters and a modulation matrix.', image: '/work/landr-synth-x.webp', url: 'https://www.landr.com/plugins/landr-synthx' },
       { name: 'FX Suite', blurb: 'Multi-effect plugins tuned for vocals, electric and acoustic guitar, bass and beats.', image: '/work/landr-fx-suite.webp', url: 'https://www.landr.com/plugins/landr-fx-suite' },
