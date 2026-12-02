@@ -9,12 +9,12 @@ for (const i of issues) {
   months.set(key, [...(months.get(key) ?? []), i]);
 }
 ---
-<Base title="The Morning Bounce" section="digest" description="The day's music tech, product and AI news, bounced down to a five-minute read every morning.">
+<Base title="The Morning Bounce" section="digest" description="Tips and tricks for getting more out of Hermes AI agents, bounced down to a five-minute read, every morning at 8 am ET.">
   <section class="band-wash">
     <div class="wrap split" style="padding-block: 64px; align-items: end;">
       <h1 class="t-display" style="font-size: clamp(64px, 10vw, 140px);">The Morning Bounce</h1>
       <div class="stack">
-        <p class="t-lede">The day's music tech, product and AI news, bounced down to a five-minute read. Gathered and summarized by my agents every morning, with every source linked.</p>
+        <p class="t-lede">Tips and tricks for getting more out of Hermes AI agents, bounced down to a five-minute read. Written by my agents every morning at 8 am ET, with every source linked.</p>
         <div class="row-actions">
           {issues[0] && <a href={issueHref(issues[0])} class="btn btn-primary">Read today's issue</a>}
           <a href="/digest/rss.xml" class="btn">Follow by RSS</a>
@@ -26,9 +26,9 @@ for (const i of issues) {
   {issues.length > 0 && (
     <div class="wrap row-actions" role="group" aria-label="Filter by topic" style="padding-top: 40px;">
       <button type="button" class="chip" aria-pressed="true" data-tag="all">All topics</button>
-      <button type="button" class="chip" aria-pressed="false" data-tag="music tech">Music tech</button>
-      <button type="button" class="chip" aria-pressed="false" data-tag="AI">AI</button>
-      <button type="button" class="chip" aria-pressed="false" data-tag="product">Product</button>
+      <button type="button" class="chip" aria-pressed="false" data-tag="agents">Agents</button>
+      <button type="button" class="chip" aria-pressed="false" data-tag="tips">Tips</button>
+      <button type="button" class="chip" aria-pressed="false" data-tag="AI">AI news</button>
     </div>
   )}
 

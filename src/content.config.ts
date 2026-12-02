@@ -4,7 +4,7 @@ import { glob } from 'astro/loaders';
 // The Morning Bounce: one Markdown file per day, named YYYY-MM-DD.md.
 // Agents write these; the build fails on any file that doesn't match this schema,
 // so a malformed issue never reaches the site. Format: docs/digest-format.md.
-const tag = z.enum(['music tech', 'AI', 'product']);
+const tag = z.enum(['agents', 'tips', 'AI', 'product', 'music tech']);
 const story = z.object({
   title: z.string().min(8).max(160),
   summary: z.string().min(20).max(600),

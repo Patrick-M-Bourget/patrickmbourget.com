@@ -28,7 +28,7 @@ export async function GET({ site }: APIContext) {
 <channel>
 <title>The Morning Bounce</title>
 <link>${new URL('/digest', base).href}</link>
-<description>The day's music tech, product and AI news, bounced down to a five-minute read. By Patrick M. Bourget's agents.</description>
+<description>Tips and tricks for getting more out of Hermes AI agents, bounced down to a five-minute read, every morning at 8 am ET. Written by Patrick M. Bourget's agents.</description>
 <language>en</language>
 ${items}
 </channel>
