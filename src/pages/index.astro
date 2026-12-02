@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Tape from '../components/Tape.astro';
-import { companies } from '../data/work';
+import { productWork, otherProjects } from '../data/work';
 import { playlists, spotifyUrl } from '../data/site';
 import { getIssues, issueHref, issueNumber, longDate, shortDate } from '../lib/digest';
 
@@ -32,7 +32,7 @@ const [today, ...earlier] = issues;
       <h2 id="work-title" class="t-h2">Work</h2>
     </div>
     <div>
-      {companies.map((c) => (
+      {productWork.map((c) => (
         <a href={`/work/${c.slug}`} class="work-row">
           <img src={c.image} alt="" width="200" height="125" loading="lazy" style={`width: 200px; aspect-ratio: 16 / 10; object-fit: cover; object-position: ${c.imagePosition ?? 'left top'}; background: var(--night);`} />
           <span class="stack-sm" style="gap: 6px;">
@@ -53,6 +53,22 @@ const [today, ...earlier] = issues;
         <span class="arr" aria-hidden="true">→</span>
       </a>
     </div>
+    {otherProjects.length > 0 && (
+      <div style="padding-top: 56px;">
+        <h3 class="t-mono" style="margin: 0 0 12px; font-size: 13px; text-transform: uppercase;">Other projects</h3>
+        {otherProjects.map((c) => (
+          <a href={`/work/${c.slug}`} class="work-row" style="border-bottom: 1px solid var(--rule);">
+            <img src={c.image} alt="" width="200" height="125" loading="lazy" style={`width: 200px; aspect-ratio: 16 / 10; object-fit: cover; object-position: ${c.imagePosition ?? 'left top'}; background: var(--night);`} />
+            <span class="stack-sm" style="gap: 6px;">
+              <span class="t-h3" style="font-size: clamp(24px, 2.6vw, 30px);">{c.name}</span>
+              <span class="body" style="font-size: 16px;">{c.summary}</span>
+            </span>
+            <span class="role t-mono">{c.role ?? ''}</span>
+            <span class="arr" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    )}
   </section>
 
   <section class="band-wash" aria-labelledby="digest-title">
