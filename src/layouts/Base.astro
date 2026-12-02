@@ -2,12 +2,15 @@
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title?: string;
   description?: string;
   section?: 'home' | 'work' | 'digest' | 'audio' | 'about';
   noindex?: boolean;
+  /** Path under public/ for link previews; defaults to the site card */
+  ogImage?: string;
 }
 
 const {
@@ -15,6 +18,7 @@ const {
   description = 'Patrick M. Bourget: product leader, designer and audio engineer in Montreal.',
   section = 'home',
   noindex = false,
+  ogImage = '/og.png',
 } = Astro.props;
 const fullTitle = title ? `${title} · Patrick M. Bourget` : 'Patrick M. Bourget · Product, design and audio';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://www.patrickmbourget.com').href;
@@ -31,7 +35,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://www.patrick
     <link rel="alternate" type="application/rss+xml" title="The Morning Bounce" href="/digest/rss.xml" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL('/profile.png', canonical).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Patrick M. Bourget" />
+    <meta property="og:image" content={new URL(ogImage, canonical).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -47,5 +57,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://www.patrick
       </main>
       <Footer />
     </div>
+    <Analytics />
   </body>
 </html>

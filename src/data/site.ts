@@ -13,7 +13,7 @@ export const nav = [
 /** Spotify playlists. Edit the playlists in Spotify; the embeds update on their own. */
 export const playlists = {
   selectedWorks: { id: '1Py1xbSqZzY450tUlBfNfT', title: 'Selected works' },
-  lately: { id: '2tI7epAKcGt3af0cJ3Kez2', title: "What I'm listening to lately" },
+  lately: { id: '2tI7epAKcGt3af0cJ3Kez2', title: "What I'm listening to" },
 };
 
 export const spotifyUrl = (id: string) => `https://open.spotify.com/playlist/${id}`;
