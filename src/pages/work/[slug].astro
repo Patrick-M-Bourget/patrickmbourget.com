@@ -14,6 +14,7 @@ const facts = [
   ['Role', c.role],
   ['Where', c.where],
   ['Site', c.url ? new URL(c.url).hostname.replace(/^www\./, '') : undefined],
+  ['Code', c.repo ? 'GitHub' : undefined],
 ].filter(([, v]) => v) as [string, string][];
 ---
 <Base title={c.name} section="work" description={c.intro} ogImage={c.image}>
@@ -25,7 +26,7 @@ const facts = [
         {facts.map(([k, v]) => (
           <div class="stack-sm" style="gap: 2px;">
             <dt class="t-mono" style="font-size: 12px; text-transform: uppercase;">{k}</dt>
-            <dd style="margin: 0; font-weight: 600;">{k === 'Site' ? <a href={c.url} class="link-accent" target="_blank" rel="noopener noreferrer">{v}</a> : v}</dd>
+            <dd style="margin: 0; font-weight: 600;">{k === 'Site' || k === 'Code' ? <a href={k === 'Site' ? c.url : c.repo} class="link-accent" target="_blank" rel="noopener noreferrer">{v}</a> : v}</dd>
           </div>
         ))}
       </dl>
@@ -37,10 +38,15 @@ const facts = [
   </div>
 
   <section class="wrap section split">
-    <h2 class="t-h2">{c.role && c.filter === 'product' ? 'The job' : 'Overview'}</h2>
+    <h2 class="t-h2">Overview</h2>
     <div class="stack" style="max-width: 40em;">
       <p class="t-lede">{c.intro}</p>
       {c.body?.map((p) => <p class="body" style="margin: 0;">{p}</p>)}
+      {c.repo && (
+        <div class="row-actions" style="padding-top: 8px;">
+          <a href={c.repo} class="btn" target="_blank" rel="noopener noreferrer">View or fork on GitHub ↗</a>
+        </div>
+      )}
     </div>
   </section>
 
