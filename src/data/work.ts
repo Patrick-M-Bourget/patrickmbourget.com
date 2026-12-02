@@ -54,10 +54,11 @@ export const companies: Company[] = [
     url: 'https://www.synchroarts.com',
     image: '/work/repitch-2.png',
     filter: 'product',
-    summary: 'Pitch correction and vocal alignment plugins: RePitch 2, VocAlign 6 and VocAlign 7.',
-    intro: 'Pitch correction and vocal alignment plugins for vocals and instruments.',
+    summary: 'Vocal alignment, tuning and processing: VocAlign 7, Revoice Pro 5, RePitch 2 and VocAlign 6.',
+    intro: 'Vocal alignment, pitch correction and processing tools for vocals and instruments.',
     products: [
       { name: 'VocAlign 7', blurb: 'Align a whole vocal stack in one pass: single-click multitrack processing, track-based controls, SmartPitch and RePitch 2 integration.', image: '/work/vocalign-7.webp', url: 'https://www.synchroarts.com/vocalign' },
+      { name: 'Revoice Pro 5', blurb: 'A studio toolbox for vocals: alignment, pitch and timing correction, and vocal doubling.', image: '/work/revoice-pro-5.webp', url: 'https://www.synchroarts.com/products/revoice-pro-5' },
       { name: 'RePitch 2', blurb: 'Shape and tune vocals: pitch correction on a visual pitch grid, scale snap and formant shifting.', image: '/work/repitch-2.png', url: 'https://www.synchroarts.com/repitch' },
       { name: 'VocAlign 6', blurb: 'Timing and pitch alignment for vocals, with match controls and SmartPitch.', image: '/work/vocalign-6.png', url: 'https://www.synchroarts.com/vocalign' },
     ],
