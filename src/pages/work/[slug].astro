@@ -16,7 +16,7 @@ const facts = [
   ['Site', c.url ? new URL(c.url).hostname.replace(/^www\./, '') : undefined],
 ].filter(([, v]) => v) as [string, string][];
 ---
-<Base title={c.name} section="work" description={c.intro}>
+<Base title={c.name} section="work" description={c.intro} ogImage={c.image}>
   <section class="wrap stack" style="padding-block: 24px 48px; gap: 28px;">
     <nav aria-label="Breadcrumb" class="t-mono"><a href="/work" class="muted">Work</a> / {c.name}</nav>
     <h1 class="t-display">{c.name}</h1>

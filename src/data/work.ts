@@ -59,6 +59,7 @@ export const companies: Company[] = [
     filter: 'product',
     summary: 'Vocal alignment, tuning and processing: VocAlign 7, Revoice Pro 5, RePitch 2 and VocAlign 6.',
     intro: 'Vocal alignment, pitch correction and processing tools for vocals and instruments.',
+    body: ['I led product end to end: discovery, design exploration, development and go-to-market.'],
     products: [
       { name: 'VocAlign 7', blurb: 'Align a whole vocal stack in one pass: single-click multitrack processing, track-based controls, SmartPitch and RePitch 2 integration.', image: '/work/vocalign-7.webp', url: 'https://www.synchroarts.com/vocalign' },
       { name: 'Revoice Pro 5', blurb: 'A studio toolbox for vocals: alignment, pitch and timing correction, and vocal doubling.', image: '/work/revoice-pro-5.webp', url: 'https://www.synchroarts.com/products/revoice-pro-5' },
@@ -75,6 +76,7 @@ export const companies: Company[] = [
     filter: 'product',
     summary: 'Reason Complete, and the Reason Rack as a plugin working inside any major DAW.',
     intro: 'Reason Complete and the Reason Rack plugin: the Reason instruments and effects, in Reason or inside any major DAW.',
+    body: ['I led product end to end: discovery, design exploration, development and go-to-market.'],
     products: [
       { name: 'Reason Complete', blurb: 'The Reason DAW and the Rack plugin with every Reason Studios Rack device, in one license.', image: '/work/reason-complete.webp', url: 'https://www.reasonstudios.com/shop/product/reason-14-complete' },
       { name: 'Reason Rack', blurb: 'Wire up the legendary Rack\'s instruments and effects, in Reason or inside any DAW.', image: '/work/reason-rack.png', url: 'https://www.reasonstudios.com/reason-rack' },
@@ -91,6 +93,7 @@ export const companies: Company[] = [
     summary: 'Music distribution built for AI music creators: release to Spotify, Apple Music and 150+ stores, and keep 100% of royalties.',
     intro: 'Music distribution built for Suno, Udio and every other AI music creator.',
     body: [
+      'I led product end to end: discovery, design exploration, development and go-to-market.',
       'Drop in a track and a Release Assistant fills in the metadata, sorts the AI tags each platform asks for, and generates ISRC and UPC codes. Releases reach Spotify, Apple Music and 150+ other stores in as little as 48 hours, artists keep 100% of their royalties, and music stays live even after they cancel.',
     ],
     products: [],
@@ -107,6 +110,7 @@ export const companies: Company[] = [
     intro:
       'A native Mac storage cleaner that finds the caches, leftovers and old files filling your Mac, and clears them safely.',
     body: [
+      'I led product end to end: discovery, design exploration, development and go-to-market.',
       'Made for music producers, developers and video editors. Everything it removes goes to the Trash first, so changing your mind is one drag away.',
     ],
     products: [],
