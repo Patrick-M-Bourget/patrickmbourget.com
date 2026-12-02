@@ -1,14 +1,16 @@
 ---
+import { nav } from '../data/site';
+
+interface Props {
+  section: string;
+}
+const { section } = Astro.props;
 ---
-<header class="site-header glass glass-header">
-  <div class="container site-header-inner">
-    <p class="site-name">
-      <a href="#">Patrick M. Bourget</a>
-    </p>
-    <nav aria-label="Main">
-      <ul class="nav-links">
-        <li><a href="https://www.linkedin.com/in/patrick-m-bourget" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-      </ul>
-    </nav>
-  </div>
+<header class="wrap site-header">
+  <a href="/" class="wordmark">Patrick M. Bourget</a>
+  <nav aria-label="Main" class="site-nav">
+    {nav.map((item) => (
+      <a href={item.href} aria-current={item.key === section ? 'page' : undefined}>{item.label}</a>
+    ))}
+  </nav>
 </header>

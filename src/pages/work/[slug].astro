@@ -1,44 +1,82 @@
 ---
-import BaseLayout from '../../components/BaseLayout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import CacheDropArcade from '../../components/CacheDropArcade.astro';
-import { work } from '../../data/work';
+import Base from '../../layouts/Base.astro';
+import { companies } from '../../data/work';
 
 export function getStaticPaths() {
-  const itemsWithSlug = work.filter(
-    (item) => item.slug && item.category === 'product'
-  );
-  return itemsWithSlug.map((item) => ({
-    params: { slug: item.slug as string },
-    props: { project: item },
+  return companies.map((c, i) => ({
+    params: { slug: c.slug },
+    props: { company: c, next: companies[(i + 1) % companies.length] },
   }));
 }
 
-const { project } = Astro.props;
-const bodyText = project.longDescription ?? project.description;
-const pageTitle = `${project.title} | Patrick M. Bourget`;
-const canonical = `https://patrickmbourget.com/work/${project.slug}`;
+const { company: c, next } = Astro.props;
+const facts = [
+  ['Role', c.role],
+  ['Where', c.where],
+  ['Site', c.url ? new URL(c.url).hostname.replace(/^www\./, '') : undefined],
+].filter(([, v]) => v) as [string, string][];
 ---
-<BaseLayout title={pageTitle} description={project.description} canonical={canonical}>
-  <Header />
-  <main class="section">
-    <div class="container">
-      <div class="glass glass-pad">
-        <p class="project-detail-back">
-          <a href="/#work">Back to Work</a>
-        </p>
-        {project.game ? (
-          <CacheDropArcade />
-        ) : project.image ? (
-          <div class="project-detail-hero">
-            <img src={project.image} alt="" width="720" height="400" />
+<Base title={c.name} section="work" description={c.intro}>
+  <section class="wrap stack" style="padding-block: 24px 48px; gap: 28px;">
+    <nav aria-label="Breadcrumb" class="t-mono"><a href="/work" class="muted">Work</a> / {c.name}</nav>
+    <h1 class="t-display">{c.name}</h1>
+    {facts.length > 0 && (
+      <dl class="facts">
+        {facts.map(([k, v]) => (
+          <div class="stack-sm" style="gap: 2px;">
+            <dt class="t-mono" style="font-size: 12px; text-transform: uppercase;">{k}</dt>
+            <dd style="margin: 0; font-weight: 600;">{k === 'Site' ? <a href={c.url} class="link-accent" target="_blank" rel="noopener noreferrer">{v}</a> : v}</dd>
           </div>
-        ) : null}
-        <h1 class="section-title">{project.title}</h1>
-        <p class="hero-bio">{bodyText}</p>
-      </div>
+        ))}
+      </dl>
+    )}
+  </section>
+
+  <div class="wrap">
+    <img src={c.image} alt={`${c.name} screenshot`} width="1200" height="514" class="hero-img" />
+  </div>
+
+  <section class="wrap section split">
+    <h2 class="t-h2">The job</h2>
+    <div class="stack" style="max-width: 40em;">
+      <p class="t-lede">{c.intro}</p>
+      {c.body?.map((p) => <p class="body" style="margin: 0;">{p}</p>)}
     </div>
-  </main>
-  <Footer />
-</BaseLayout>
+  </section>
+
+  {c.products.length > 0 && (
+    <section class="band-wash">
+      <div class="wrap section stack" style="gap: 32px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px;">
+          <h2 class="t-h2">Products</h2>
+          <span class="t-mono">{c.products.length} shipped</span>
+        </div>
+        <div class="products">
+          {c.products.map((p) => (
+            <article class="stack-sm" style="gap: 10px;">
+              <img src={p.image} alt={`${p.name} screenshot`} width="400" height="250" loading="lazy" />
+              <h3 class="t-h4" style="font-size: 24px;">{p.name}</h3>
+              <p class="body" style="margin: 0; font-size: 15px;">{p.blurb}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap" style="padding-block: 56px 96px;">
+    <a href={`/work/${next.slug}`} class="next">
+      <span class="t-mono">Next</span>
+      <span class="next-name">{next.name} <span class="t-accent">→</span></span>
+    </a>
+  </section>
+</Base>
+
+<style>
+  .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px 32px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 18px 0; }
+  .hero-img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: left top; background: var(--night); }
+  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 32px; }
+  .products img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+  .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 2px solid var(--ink); padding-top: 20px; text-decoration: none; }
+  .next-name { font-family: var(--font-display); font-stretch: var(--stretch-display); font-weight: 800; font-size: clamp(40px, 6vw, 64px); line-height: 0.9; text-transform: uppercase; }
+</style>

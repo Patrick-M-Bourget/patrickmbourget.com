@@ -1,18 +1,143 @@
 ---
-import BaseLayout from '../components/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import WorkSection from '../components/WorkSection.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
-import { work } from '../data/work';
+import Base from '../layouts/Base.astro';
+import Tape from '../components/Tape.astro';
+import { companies } from '../data/work';
+import { playlists, spotifyUrl } from '../data/site';
+import { getIssues, issueHref, issueNumber, longDate, shortDate } from '../lib/digest';
+
+const issues = await getIssues();
+const [today, ...earlier] = issues;
 ---
-<BaseLayout>
-  <Header />
-  <main>
-    <Hero />
-    <WorkSection projects={work} />
-    <Contact />
-  </main>
-  <Footer />
-</BaseLayout>
+<Base>
+  <section class="wrap hero">
+    <h1 class="t-display" style="max-width: 11ch;">I make tools for people who make <span class="t-accent">noise.</span></h1>
+    <div class="hero-photo">
+      <img src="/profile.png" alt="Patrick M. Bourget at his studio desk" width="650" height="366" />
+      <Tape
+        style="position: absolute; left: 28px; bottom: -30px; transform: rotate(-1.4deg); max-width: calc(100% - 56px);"
+        rows={[['NOW', 'VP of Product, LANDR Audio'], ['OPEN TO', 'consulting, select mixing'], ['LOC', 'Montreal']]}
+      />
+    </div>
+    <div class="split hero-text">
+      <p class="t-lede">Product leader, designer and audio engineer. I started behind a console, taught production for a while, and have spent the last decade building software for musicians.</p>
+      <div class="stack-sm">
+        <p class="body" style="margin: 0;">Psychology degree, studio ears, product job. Most of what I make sits somewhere between those three.</p>
+        <a href="/work" class="link-accent">See the work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="work-title">
+    <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 20px;">
+      <h2 id="work-title" class="t-h2">Work</h2>
+      <a href="/work" style="font-size: 15px;">Full list</a>
+    </div>
+    <div>
+      {companies.map((c) => (
+        <a href={`/work/${c.slug}`} class="work-row">
+          <img src={c.image} alt="" width="200" height="125" loading="lazy" style="width: 200px; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; background: var(--night);" />
+          <span class="stack-sm" style="gap: 6px;">
+            <span class="t-h3" style="font-size: clamp(24px, 2.6vw, 30px);">{c.name}</span>
+            <span class="body" style="font-size: 16px;">{c.summary}</span>
+          </span>
+          <span class="role t-mono">{c.role ?? ''}</span>
+          <span class="arr" aria-hidden="true">→</span>
+        </a>
+      ))}
+      <a href="/work#before-software" class="work-row" style="border-bottom: 1px solid var(--rule);">
+        <span class="thumb" style="width: 200px; aspect-ratio: 16 / 10; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; box-sizing: border-box; background: var(--tape); color: var(--tape-ink); font-family: var(--font-mono); font-size: 11px;"><span>SIDE 0</span><span style="color: var(--tape-muted);">pre-software</span></span>
+        <span class="stack-sm" style="gap: 6px;">
+          <span class="t-h3" style="font-size: clamp(24px, 2.6vw, 30px);">Before software</span>
+          <span class="body" style="font-size: 16px;">Product specialist at Native Instruments. Recording engineer at Indica Records. Taught production at Recording Arts Canada. FACTOR juror.</span>
+        </span>
+        <span class="role t-mono">Specialist, engineer, teacher</span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="band-wash" aria-labelledby="digest-title">
+    <div class="wrap section split">
+      <div class="stack">
+        <h2 id="digest-title" class="t-h2">The Morning Bounce</h2>
+        <p class="body" style="margin: 0; max-width: 24em;">Each morning my agents bounce the day's music tech, product and AI news down to a five-minute read.</p>
+        <div class="stack-sm t-mono" style="gap: 6px;">
+          <span>Every morning · about 5 minutes</span>
+          <span>Music tech · AI · Product</span>
+        </div>
+        <div class="row-actions">
+          {today && <a href={issueHref(today)} class="btn btn-primary">Read today's issue</a>}
+          <a href="/digest/rss.xml" class="btn">Follow by RSS</a>
+        </div>
+      </div>
+
+      {today ? (
+        <div class="stack" style="gap: 28px;">
+          <article style="background: var(--paper); border: 1px solid var(--accent-rule); padding: 32px; display: flex; flex-direction: column; gap: 18px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;" class="t-mono">
+              <span class="t-accent">{issueNumber(today.data.issue)} · {longDate(today.data.date)}</span>
+              <span>{today.data.readingMinutes} min read</span>
+            </div>
+            <a href={issueHref(today)} class="stack-sm" style="text-decoration: none;">
+              <span class="t-h4" style="font-size: clamp(26px, 3vw, 34px);">{today.data.lead.title}</span>
+              <span class="body">{today.data.lead.summary}</span>
+            </a>
+            <div style="display: flex; flex-direction: column; border-top: 1px solid var(--rule);">
+              <span class="t-mono" style="font-size: 12px; padding: 14px 0 6px;">In this issue</span>
+              {today.data.stories.slice(0, 4).map((s, i) => (
+                <a href={`${issueHref(today)}#story-${i + 2}`} style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; text-decoration: none; border-bottom: 1px solid var(--rule);">
+                  <span class="t-mono t-accent">{String(i + 2).padStart(2, '0')}</span>
+                  <span style="font-weight: 500;">{s.title}</span>
+                  <span class="t-mono" style="font-size: 12px;">{s.source}</span>
+                </a>
+              ))}
+            </div>
+          </article>
+          {earlier.length > 0 && (
+            <div style="display: flex; flex-direction: column;">
+              <span class="t-mono" style="font-size: 12px; padding-bottom: 6px;">Earlier</span>
+              {earlier.slice(0, 2).map((i) => (
+                <a href={issueHref(i)} class="date-row"><span class="t-mono">{shortDate(i.data.date)}</span><span style="font-weight: 600;">{i.data.lead.title}</span></a>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div style="background: var(--paper); border: 1px solid var(--accent-rule); padding: 32px;" class="stack-sm">
+          <span class="t-mono t-accent">#001 · coming soon</span>
+          <p class="t-h4" style="margin: 0;">The first issue lands on an upcoming morning.</p>
+          <p class="body" style="margin: 0;">Follow by RSS to get it as soon as it's out.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="wrap section split" aria-labelledby="audio-title" style="align-items: center;">
+    <div class="sleeve">
+      <div class="vinyl" aria-hidden="true"></div>
+      <div class="cover">
+        <span class="t-mono">P. M. BOURGET · SELECTED WORKS</span>
+        <h2 id="audio-title" class="title">Liner notes</h2>
+        <span style="font-size: 15px; opacity: 0.9;">Records I recorded, produced, mixed, wrote or played on.</span>
+      </div>
+    </div>
+    <div class="stack">
+      <span class="t-mono">Selected works · Spotify playlist</span>
+      <p class="t-lede">Tracks I recorded, produced, mixed or played on, kept in one playlist. Plus another one for what I'm listening to lately.</p>
+      <div class="row-actions">
+        <a href="/audio" class="btn btn-primary">Listen</a>
+        <a href={spotifyUrl(playlists.selectedWorks.id)} class="link-accent" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; flex-direction: column; gap: 36px; padding-top: 40px; }
+  .hero-photo { position: relative; }
+  .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: center 35%; }
+  .hero-text { padding-top: 44px; gap: 24px 64px; }
+  @media (max-width: 640px) {
+    .hero-photo img { aspect-ratio: 4 / 3; }
+  }
+</style>
