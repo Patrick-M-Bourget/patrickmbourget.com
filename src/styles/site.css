@@ -68,7 +68,7 @@ body { margin: 0; }
 .t-h4 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--size-h4); line-height: 1.12; letter-spacing: -0.02em; }
 .t-lede { margin: 0; font-size: var(--size-lede); line-height: 1.42; letter-spacing: -0.012em; }
 .t-mono { font-family: var(--font-mono); font-size: var(--size-mono); color: var(--ink-muted); }
-.t-accent { color: var(--accent); }
+.t-accent, .site a.t-accent { color: var(--accent); }
 
 /* ---------- header ---------- */
 .site-header { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: baseline; justify-content: space-between; padding-block: 28px; }
