@@ -22,7 +22,7 @@ export interface Company {
   /** CSS object-position for crops of `image`; defaults to top left */
   imagePosition?: string;
   products: Product[];
-  filter: 'product' | 'independent';
+  filter: 'product';
 }
 
 export const companies: Company[] = [
@@ -35,7 +35,7 @@ export const companies: Company[] = [
     image: '/work/landr.png',
     filter: 'product',
     summary:
-      'Roadmaps for the core platform and mobile, collaboration tools and growth. Mastering, Stems, Sampler, Composer, Synth X, and a pro-services marketplace I designed and launched.',
+      'Roadmaps for the core platform and mobile, collaboration tools and growth. Mastering, Stems, Sampler, Composer, Synth X, and LANDR Network, a marketplace I designed and launched.',
     intro:
       'I lead product at LANDR, the market leader in AI-powered cloud mastering for musicians and audio professionals.',
     body: [
@@ -47,12 +47,13 @@ export const companies: Company[] = [
       { name: 'Sampler', blurb: 'A sample manager and instrument plugin that searches your own library for the right sound, with waveform editing and a built-in keyboard.', image: '/work/landr-sampler.png', url: 'https://www.landr.com/plugins/landr-sampler' },
       { name: 'Composer', blurb: 'An AI chord progression generator for writing melodies, basslines and arpeggios, synced to your DAW.', image: '/work/landr-composer.png', url: 'https://www.landr.com/plugins/landr-composer' },
       { name: 'Synth X', blurb: 'A software synthesizer for sound design, with dual oscillators, filters and a modulation matrix.', image: '/work/landr-synth-x.png', url: 'https://www.landr.com/plugins/landr-synthx' },
-      { name: 'Pro Services', blurb: 'A marketplace I designed and launched, connecting musicians with mixing and mastering pros.', image: '/work/pro-services.png' },
+      { name: 'LANDR Network', blurb: 'A marketplace I designed and launched as Pro Services, connecting musicians with songwriters, producers, session players and mixing and mastering engineers.', image: '/work/pro-services.png', url: 'https://www.landr.com/network' },
     ],
   },
   {
     slug: 'synchro-arts',
     name: 'Synchro Arts',
+    role: 'Product leadership',
     url: 'https://www.synchroarts.com',
     image: '/work/repitch-2.png',
     filter: 'product',
@@ -68,6 +69,7 @@ export const companies: Company[] = [
   {
     slug: 'reason-studios',
     name: 'Reason Studios',
+    role: 'Product leadership',
     url: 'https://www.reasonstudios.com',
     image: '/work/reason-rack.png',
     filter: 'product',
@@ -81,6 +83,7 @@ export const companies: Company[] = [
   {
     slug: 'all-in',
     name: 'All In',
+    role: 'Product leadership',
     url: 'https://allinmusic.ai',
     image: '/work/all-in.webp',
     imagePosition: 'center',
@@ -95,10 +98,10 @@ export const companies: Company[] = [
   {
     slug: 'cachedrop',
     name: 'CacheDrop',
-    role: 'Independent',
+    role: 'Product leadership',
     url: 'https://cachedrop.io',
     image: '/work/cachedrop.webp',
-    filter: 'independent',
+    filter: 'product',
     summary:
       'A Mac storage cleaner that safely clears the caches, leftovers and old files that pile up around sessions and projects.',
     intro:
