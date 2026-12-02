@@ -1,0 +1,35 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+<div class="embed" data-spotify={id} data-title={title}>
+  <div class="stack-sm">
+    <span style="font-weight: 700; font-size: 20px;">{title}</span>
+    <span style="font-size: 14px; color: var(--night-muted);">Spotify playlist</span>
+  </div>
+  <span style="flex: 1 1 auto;"></span>
+  <div class="row-actions">
+    <button type="button" class="btn-night" data-load>Load Spotify player</button>
+  </div>
+</div>
+
+<script>
+  // Spotify is only contacted after the visitor asks for the player.
+  document.querySelectorAll<HTMLElement>('[data-spotify]').forEach((box) => {
+    box.querySelector('[data-load]')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://open.spotify.com/embed/playlist/${box.dataset.spotify}?utm_source=generator`;
+      iframe.title = `Spotify player: ${box.dataset.title}`;
+      iframe.width = '100%';
+      iframe.height = '352';
+      iframe.style.border = '0';
+      iframe.style.borderRadius = '12px';
+      iframe.style.display = 'block';
+      iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      box.replaceWith(iframe);
+    });
+  });
+</script>

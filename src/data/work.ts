@@ -1,155 +1,96 @@
-export type WorkCategory = 'product' | 'audio';
-
-export interface WorkItem {
-  title: string;
-  description: string;
-  category: WorkCategory;
-  href?: string;
-  /** Product/Design: path under public/ (e.g. /work/landr.jpg) or URL */
-  image?: string;
-  /** Product/Design: slug for detail page at /work/[slug] */
-  slug?: string;
-  /** Product/Design: full description for detail page; falls back to description if missing */
-  longDescription?: string;
+export interface Product {
+  name: string;
+  blurb: string;
+  image: string;
 }
 
-export interface FeaturedAlbum {
-  spotifyAlbumId: string;
-  credit: string;
-  artist?: string;
+export interface Company {
+  slug: string;
+  name: string;
+  /** One line for the work index rows */
+  summary: string;
+  /** Opening paragraph on the case study */
+  intro: string;
+  body?: string[];
+  role?: string;
+  where?: string;
+  url?: string;
+  image: string;
+  products: Product[];
+  filter: 'product' | 'independent';
 }
 
-export const work: WorkItem[] = [
-  // Product leadership
+export const companies: Company[] = [
   {
-    title: 'LANDR — AI-powered mastering & creative tools',
-    description:
-      'Leading product for the market leader in cloud mastering; roadmaps for core platform and mobile, collaboration tools, and data-informed growth.',
-    category: 'product',
-    href: 'https://www.landr.com',
-    image: '/work/landr.png',
     slug: 'landr',
-    longDescription:
-      'I lead product at LANDR Audio, the market leader in AI-powered cloud mastering for musicians and audio professionals. My work spans roadmaps for the core platform and mobile app, collaboration tools for artists and teams, and data-informed growth. I collaborate on platform-wide product initiatives, support and mentor product managers, and apply agile best practices.',
+    name: 'LANDR Audio',
+    role: 'VP of Product',
+    where: 'Montreal',
+    url: 'https://www.landr.com',
+    image: '/work/landr.png',
+    filter: 'product',
+    summary:
+      'Roadmaps for the core platform and mobile, collaboration tools and growth. Mastering, Stems, Sampler, Composer, Synth X, and a pro-services marketplace I designed and launched.',
+    intro:
+      'I lead product at LANDR, the market leader in AI-powered cloud mastering for musicians and audio professionals.',
+    body: [
+      'The work spans roadmaps for the core platform and mobile app, collaboration tools for artists and teams, and data-informed growth. I support and mentor product managers and run the team on agile practice.',
+    ],
+    products: [
+      { name: 'Mastering', blurb: 'The core platform: AI mastering for musicians, on the web and on mobile.', image: '/work/landr.png' },
+      { name: 'Stems', blurb: 'Separate any track into vocals, drums, bass and more for remixing, sampling and production.', image: '/work/landr-stems.png' },
+      { name: 'Sampler', blurb: 'Load, edit and play samples with waveform editing, ADSR and a built-in keyboard.', image: '/work/landr-sampler.png' },
+      { name: 'Composer', blurb: 'Scene-based arrangement with chord, bass and melody tracks, DAW sync and AI-assisted ideas.', image: '/work/landr-composer.png' },
+      { name: 'Synth X', blurb: 'A subtractive synth plugin with dual oscillators, filters and a modulation matrix.', image: '/work/landr-synth-x.png' },
+      { name: 'Pro Services', blurb: 'A marketplace I designed and launched, connecting musicians with mixing and mastering pros.', image: '/work/pro-services.png' },
+    ],
   },
   {
-    title: 'LANDR Stems',
-    description:
-      'Stem separation for creative flexibility — isolate vocals, drums, bass, and other elements from any track for remixing and production.',
-    category: 'product',
-    href: 'https://www.landr.com',
-    image: '/work/landr-stems.png',
-    slug: 'landr-stems',
-    longDescription:
-      'LANDR Stems gives musicians and producers the ability to separate any song into individual stems — vocals, drums, bass, and others — for remixing, sampling, and creative production. I contributed to product direction and roadmap for this AI-powered stem separation tool, helping artists gain new creative flexibility from their existing audio.',
-  },
-  {
-    title: 'LANDR Sampler',
-    description:
-      'Sample-based instrument for loading, editing, and playing audio — with waveform view, ADSR, key/velocity, and a built-in keyboard.',
-    category: 'product',
-    href: 'https://www.landr.com',
-    image: '/work/landr-sampler.png',
-    slug: 'landr-sampler',
-    longDescription:
-      'LANDR Sampler is an audio sampling instrument for loading and playing samples in the DAW. It offers slot-based sample loading with advanced filters, waveform view and editing (WAVE, FX, SEQ tabs), ADSR and playback parameters (attack, decay, sustain, release, transpose, velocity, stretch, direction), and a virtual piano keyboard for playing samples across the key range. Powered by Monkey.',
-  },
-  {
-    title: 'LANDR Composer',
-    description:
-      'Music composition tool with scene-based arrangement, chord progressions, and tracks for chords, bass, and melody — with DAW sync and AI-assisted generation.',
-    category: 'product',
-    href: 'https://www.landr.com',
-    image: '/work/landr-composer.png',
-    slug: 'landr-composer',
-    longDescription:
-      'LANDR Composer is a composition application for creating and arranging musical ideas. It offers scene-based workflow, chord progression and key/scale controls, and track-based layout for chords, bass, and melody. Features include DAW sync, transport controls, and AI-assisted chord progression generation to help musicians sketch and develop ideas quickly.',
-  },
-  {
-    title: 'LANDR Synth X',
-    description:
-      'Subtractive synthesizer plugin with dual oscillators, filters, modulators, modulation matrix, and effects — for sound design in the DAW.',
-    category: 'product',
-    href: 'https://www.landr.com',
-    image: '/work/landr-synth-x.png',
-    slug: 'landr-synth-x',
-    longDescription:
-      'LANDR Synth X is a synthesizer plugin for digital audio workstations, offering subtractive synthesis with dual oscillators (including vowel and analog-style waves), dual filters, ADSR envelopes, LFOs, and a modulation matrix. Built-in effects include delay, reverb, chorus, and drive, with preset management and randomization for fast sound design and inspiration.',
-  },
-  {
-    title: 'Pro Services Marketplace',
-    description:
-      'Designed and launched a marketplace connecting musicians with mastering and mixing pros; owned vendor and consumer experience and supply quality.',
-    category: 'product',
-    image: '/work/pro-services.png',
-    slug: 'pro-services-marketplace',
-    longDescription:
-      'I led the product design, build, and launch of a Pro Services Marketplace for musicians — connecting artists with mastering and mixing professionals. I defined and owned the product roadmap for both the vendor and consumer experience, coordinated sourcing and quality assurance of vendor supply, conducted user research and interviews to inform the roadmap, and used data-driven insights to identify testing and monetization opportunities.',
-  },
-  {
-    title: 'RePitch 2 — Synchro Arts',
-    description:
-      'Pitch correction and editing plugin with visual pitch grid, scale snap, formant shift, and macro-based workflow for vocals and instruments.',
-    category: 'product',
-    href: 'https://www.synchroarts.com',
+    slug: 'synchro-arts',
+    name: 'Synchro Arts',
+    url: 'https://www.synchroarts.com',
     image: '/work/repitch-2.png',
-    slug: 'repitch-2',
-    longDescription:
-      'RePitch 2 (Synchro Arts) is a pitch correction and editing plugin featuring a visual pitch grid for editing note segments over time. It offers scale snap (e.g. chromatic), formant shift, note-level controls for drift and level, capture and macro workflows, and tools for drawing, quantizing, and editing pitch. Used for vocals and monophonic material in the DAW.',
+    filter: 'product',
+    summary: 'Pitch correction and vocal alignment plugins: RePitch 2 and VocAlign 6.',
+    intro: 'Pitch correction and vocal alignment plugins for vocals and instruments.',
+    products: [
+      { name: 'RePitch 2', blurb: 'Pitch correction and editing with a visual pitch grid, scale snap, formant shift and macros.', image: '/work/repitch-2.png' },
+      { name: 'VocAlign 6', blurb: 'Timing and pitch alignment for vocals, with match controls and SmartPitch.', image: '/work/vocalign-6.png' },
+    ],
   },
   {
-    title: 'VocAlign 6 — Synchro Arts',
-    description:
-      'Vocal alignment and pitch correction with GUIDE/DUB/OUTPUT workflow, match timing and pitch controls, and SmartPitch for tuned vocals.',
-    category: 'product',
-    href: 'https://www.synchroarts.com',
-    image: '/work/vocalign-6.png',
-    slug: 'vocalign-6',
-    longDescription:
-      'VocAlign 6 (Synchro Arts) is an advanced vocal alignment and pitch correction tool. It uses a GUIDE/DUB/OUTPUT workflow to align doubles and harmonies to a guide track, with controls for match timing (max difference loose/tight), match pitch, alignment rules, target mode, and SmartPitch. Features include Enhanced Pitch, Shaper Tool, and high-resolution processing for precise, professionally-tuned vocals.',
-  },
-  {
-    title: 'Reason Rack — Reason Studios',
-    description:
-      'The legendary Reason Rack as a plugin — full instrument and effect rack that works in any major DAW.',
-    category: 'product',
-    href: 'https://www.reasonstudios.com',
+    slug: 'reason-studios',
+    name: 'Reason Studios',
+    url: 'https://www.reasonstudios.com',
     image: '/work/reason-rack.png',
-    slug: 'reason-rack',
-    longDescription:
-      'Reason Rack (Reason Studios) brings the classic Reason instrument and effect rack into any major DAW as a plugin. It includes synths like Objekt, drum machines like Redrum, and the full Reason sound design workflow. Compatible with Ableton Live, Studio One, Logic Pro, Pro Tools, Cubase, FL Studio, and more.',
-  },
-  // Audio engineering
-  {
-    title: 'Recording engineer — Indica Records',
-    description:
-      'Credits include Busty and the Bass, The Franklin Electric, Vincent Appleby, Elephant Stone, Pony Girl; tracking, mixing, and production.',
-    category: 'audio',
+    filter: 'product',
+    summary: 'The Reason Rack as a plugin, working inside any major DAW.',
+    intro: 'The full Reason Rack of instruments and effects, as a plugin that works in any major DAW.',
+    products: [
+      { name: 'Reason Rack', blurb: 'Rack instruments and effects, inside your DAW.', image: '/work/reason-rack.png' },
+    ],
   },
   {
-    title: 'Producer & composer',
-    description:
-      'Freelance production (GrandBuda, Lea Keeley, Indica Records); film scoring and custom composition (e.g. The Lower Plateau).',
-    category: 'audio',
-  },
-  {
-    title: 'Artist & performer',
-    description:
-      'Recording artist as Haviitz, Patrick Steele; performer and collaborator in the Montreal scene.',
-    category: 'audio',
+    slug: 'cachedrop',
+    name: 'CacheDrop',
+    role: 'Independent',
+    url: 'https://cachedrop.io',
+    image: '/work/cachedrop.webp',
+    filter: 'independent',
+    summary:
+      'A Mac storage cleaner that safely clears the caches, leftovers and old files that pile up around sessions and projects.',
+    intro:
+      'A native Mac storage cleaner that finds the caches, leftovers and old files filling your Mac, and clears them safely.',
+    body: [
+      'Made for music producers, developers and video editors. Everything it removes goes to the Trash first, so changing your mind is one drag away.',
+    ],
+    products: [],
   },
 ];
 
-/** Albums to show as Spotify embeds in the Audio section. Album ID from Spotify URL: open.spotify.com/album/XYZ */
-export const featuredAlbums: FeaturedAlbum[] = [
-  {
-    spotifyAlbumId: '07lbso0DsJ9rlmLuaTNF5o',
-    credit: 'Engineer',
-    artist: 'Bonewaves — Eternal Surfer',
-  },
-  {
-    spotifyAlbumId: '6KQrz3jkKdeJLxJoyNjKLs',
-    credit: 'Producer, mixer, engineer',
-    artist: 'Haviitz — Nickels & Dimes',
-  },
+export const beforeSoftware = [
+  { org: 'Native Instruments', role: 'Product specialist' },
+  { org: 'Indica Records', role: 'Recording engineer' },
+  { org: 'Recording Arts Canada', role: 'Music production instructor' },
+  { org: 'FACTOR', role: 'Juror' },
 ];

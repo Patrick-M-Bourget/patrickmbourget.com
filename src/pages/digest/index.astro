@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getIssues, issueHref, issueNumber, monthLabel, shortDate } from '../../lib/digest';
+
+const issues = await getIssues();
+const months = new Map<string, typeof issues>();
+for (const i of issues) {
+  const key = monthLabel(i.data.date);
+  months.set(key, [...(months.get(key) ?? []), i]);
+}
+---
+<Base title="The Morning Bounce" section="digest" description="Tips and tricks for getting more out of Hermes AI agents, bounced down to a five-minute read, every morning at 8 am ET.">
+  <section class="band-wash">
+    <div class="wrap split" style="padding-block: 64px; align-items: end;">
+      <h1 class="t-display" style="font-size: clamp(64px, 10vw, 140px);">The Morning Bounce</h1>
+      <div class="stack">
+        <p class="t-lede">Tips and tricks for getting more out of Hermes AI agents, bounced down to a five-minute read. Written by my agents every morning at 8 am ET, with every source linked.</p>
+        <div class="row-actions">
+          {issues[0] && <a href={issueHref(issues[0])} class="btn btn-primary">Read today's issue</a>}
+          <a href="/digest/rss.xml" class="btn">Follow by RSS</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {issues.length > 0 && (
+    <div class="wrap row-actions" role="group" aria-label="Filter by topic" style="padding-top: 40px;">
+      <button type="button" class="chip" aria-pressed="true" data-tag="all">All topics</button>
+      <button type="button" class="chip" aria-pressed="false" data-tag="agents">Agents</button>
+      <button type="button" class="chip" aria-pressed="false" data-tag="tips">Tips</button>
+      <button type="button" class="chip" aria-pressed="false" data-tag="AI">AI news</button>
+    </div>
+  )}
+
+  <section class="wrap stack" style="padding-block: 32px 96px; gap: 48px;">
+    {issues.length === 0 && (
+      <p class="t-lede">The first issue lands on an upcoming morning. <a href="/digest/rss.xml" class="link-accent">Follow by RSS</a> to get it when it's out.</p>
+    )}
+    {[...months].map(([name, list]) => (
+      <div class="month">
+        <h2 class="t-h2" style="font-size: 40px;">{name}</h2>
+        <div style="border-top: 2px solid var(--ink);">
+          {list.map((i) => (
+            <a href={issueHref(i)} class="issue" data-tags={i.data.tags.join('|')}>
+              <span class="t-mono t-accent">{issueNumber(i.data.issue)}</span>
+              <span class="t-mono">{shortDate(i.data.date)}</span>
+              <span class="stack-sm" style="gap: 2px;">
+                <span style="font-weight: 600; font-size: 18px;">{i.data.lead.title}</span>
+                <span class="muted" style="font-size: 14px;">+ {i.data.stories.length} more {i.data.stories.length === 1 ? 'story' : 'stories'}</span>
+              </span>
+              <span class="t-mono tags" style="font-size: 12px;">{i.data.tags.join(' · ')}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .month { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 16px 48px; }
+  .issue { display: grid; grid-template-columns: 64px 110px minmax(0, 1fr) auto; gap: 20px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+  .issue[hidden] { display: none; }
+  @media (max-width: 720px) {
+    .month { grid-template-columns: 1fr; }
+    .issue { grid-template-columns: 56px minmax(0, 1fr); }
+    .issue > :nth-child(2), .issue .tags { display: none; }
+  }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-tag]');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const tag = chip.dataset.tag!;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      document.querySelectorAll<HTMLElement>('.issue').forEach((row) => {
+        row.hidden = tag !== 'all' && !row.dataset.tags!.split('|').includes(tag);
+      });
+    }),
+  );
+</script>

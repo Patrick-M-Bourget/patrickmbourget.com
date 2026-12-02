@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getIssues, issueHref, issueNumber, longDate, shortDate, type Issue } from '../../lib/digest';
+
+export async function getStaticPaths() {
+  const issues = await getIssues();
+  return issues.map((issue, i) => ({
+    params: { slug: issue.id },
+    props: { issue, newer: issues[i - 1], older: issues[i + 1] },
+  }));
+}
+
+interface Props {
+  issue: Issue;
+  newer?: Issue;
+  older?: Issue;
+}
+const { issue, newer, older } = Astro.props;
+const d = issue.data;
+const all = [d.lead, ...d.stories];
+const label = `${issueNumber(d.issue)} · ${longDate(d.date)}`;
+---
+<Base title={`${d.lead.title} · The Morning Bounce ${issueNumber(d.issue)}`} section="digest" description={d.lead.summary}>
+  <div class="wrap layout">
+    <aside class="side">
+      <a href="/digest" class="t-mono">← All issues</a>
+      <div class="badge">
+        <span class="badge-name">The Morning Bounce</span>
+        <span class="t-mono" style="color: rgba(255,255,255,0.9);">{label}</span>
+      </div>
+      <nav aria-label="In this issue" class="stack-sm" style="gap: 10px;">
+        <span class="t-mono" style="font-size: 12px; border-bottom: 1px solid var(--ink); padding-bottom: 6px;">IN THIS ISSUE</span>
+        {all.map((s, i) => (
+          <a href={`#story-${i + 1}`} style="text-decoration: none; display: flex; gap: 10px; font-size: 15px;"><span class="t-mono t-accent">{String(i + 1).padStart(2, '0')}</span>{s.title}</a>
+        ))}
+      </nav>
+      <p class="muted" style="margin: 0; font-size: 13px; line-height: 1.5;">Gathered and summarized by AI agents from public sources. Every story links to the original.</p>
+    </aside>
+
+    <article class="stack" style="gap: 48px; max-width: 720px; min-width: 0;">
+      <header id="story-1" class="stack-sm" style="gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 32px;">
+        <span class="t-mono">{d.readingMinutes} min read · {d.tags.join(' · ')}</span>
+        <h1 class="t-h3" style="font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04;">{d.lead.title}</h1>
+        <p class="t-lede">{d.lead.summary}</p>
+        <a href={d.lead.url} class="t-mono t-accent" target="_blank" rel="noopener noreferrer">{d.lead.source} ↗</a>
+      </header>
+
+      {d.stories.map((s, i) => (
+        <section id={`story-${i + 2}`} class="story">
+          <span class="t-mono t-accent" style="font-size: 15px; padding-top: 6px;">{String(i + 2).padStart(2, '0')}</span>
+          <div class="stack-sm" style="gap: 10px;">
+            <h2 class="t-h4">{s.title}</h2>
+            <p class="body" style="margin: 0;">{s.summary}</p>
+            <div class="row-actions t-mono" style="gap: 16px;">
+              <a href={s.url} class="t-accent" target="_blank" rel="noopener noreferrer">{s.source} ↗</a>
+              <span>{s.tag}</span>
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <nav aria-label="More issues" class="pager">
+        {older ? (
+          <a href={issueHref(older)} class="stack-sm" style="gap: 4px; text-decoration: none;"><span class="t-mono" style="font-size: 12px;">← Previous · {shortDate(older.data.date)}</span><span style="font-weight: 600;">{older.data.lead.title}</span></a>
+        ) : <span></span>}
+        {newer ? (
+          <a href={issueHref(newer)} class="stack-sm" style="gap: 4px; text-decoration: none; text-align: right;"><span class="t-mono" style="font-size: 12px;">Next · {shortDate(newer.data.date)} →</span><span style="font-weight: 600;">{newer.data.lead.title}</span></a>
+        ) : (
+          <span class="stack-sm" style="gap: 4px; text-align: right;"><span class="t-mono" style="font-size: 12px;">Next →</span><span class="muted" style="font-weight: 600;">Tomorrow morning</span></span>
+        )}
+      </nav>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .layout { display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start; padding-block: 24px 96px; font-size: 18px; line-height: 1.65; }
+  .side { flex: 1 1 240px; max-width: 300px; display: flex; flex-direction: column; gap: 28px; }
+  .layout > article { flex: 999 1 560px; }
+  .badge { background: var(--accent); color: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .badge-name { font-family: var(--font-display); font-stretch: var(--stretch-display); font-weight: 800; font-size: 34px; line-height: 0.9; text-transform: uppercase; }
+  .story { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; scroll-margin-top: 24px; }
+  .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border-top: 2px solid var(--ink); padding-top: 20px; }
+  @media (max-width: 720px) {
+    .side { max-width: none; }
+    .side nav { display: none; }
+  }
+</style>

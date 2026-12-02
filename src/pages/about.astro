@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Tape from '../components/Tape.astro';
+import { links } from '../data/site';
+---
+<Base title="About" section="about">
+  <section class="wrap split" style="padding-block: 32px 96px; gap: 48px 72px;">
+    <div class="stack" style="gap: 28px;">
+      <h1 class="t-display">About</h1>
+      <p class="t-lede">Product leader, creator and audio engineer, working where music, technology and craft meet.</p>
+      <p class="body" style="margin: 0;">I lead product at LANDR Audio. Before that I was in the studio, at Indica Records, scoring film and producing records, and in the classroom teaching music production. I'm at my best where product, design and audio cross paths: building tools and experiences for people who make music.</p>
+      <div class="row-actions">
+        <a href={links.linkedin} class="btn btn-primary" target="_blank" rel="noopener noreferrer">Find me on LinkedIn</a>
+      </div>
+    </div>
+    <div style="position: relative;">
+      <img src="/profile.png" alt="Patrick M. Bourget at his studio desk" width="650" height="366" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;" />
+      <Tape style="position: absolute; right: 20px; bottom: -22px; transform: rotate(1.6deg);" rows={[['OPEN TO', 'consulting and select mixing']]} />
+    </div>
+  </section>
+</Base>

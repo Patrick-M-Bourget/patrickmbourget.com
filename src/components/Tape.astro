@@ -1,0 +1,14 @@
+---
+interface Props {
+  rows: [string, string][];
+  style?: string;
+}
+const { rows, style } = Astro.props;
+---
+<div class="tape" style={style}>
+  <span>
+    {rows.map(([k, v]) => (
+      <span style="display: block;"><span class="k">{k.padEnd(7, ' ')}</span> {v}</span>
+    ))}
+  </span>
+</div>
