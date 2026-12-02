@@ -33,11 +33,11 @@ const facts = [
   </section>
 
   <div class="wrap">
-    <img src={c.image} alt={`${c.name} screenshot`} width="1200" height="514" class="hero-img" />
+    <img src={c.image} alt={`${c.name} screenshot`} width="1200" height="514" class="hero-img" style={`object-position: ${c.imagePosition ?? 'left top'};`} />
   </div>
 
   <section class="wrap section split">
-    <h2 class="t-h2">The job</h2>
+    <h2 class="t-h2">{c.role && c.role !== 'Independent' ? 'The job' : 'Overview'}</h2>
     <div class="stack" style="max-width: 40em;">
       <p class="t-lede">{c.intro}</p>
       {c.body?.map((p) => <p class="body" style="margin: 0;">{p}</p>)}

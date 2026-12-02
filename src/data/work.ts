@@ -19,6 +19,8 @@ export interface Company {
   where?: string;
   url?: string;
   image: string;
+  /** CSS object-position for crops of `image`; defaults to top left */
+  imagePosition?: string;
   products: Product[];
   filter: 'product' | 'independent';
 }
@@ -75,6 +77,20 @@ export const companies: Company[] = [
       { name: 'Reason Complete', blurb: 'The Reason DAW and the Rack plugin with every Reason Studios Rack device, in one license.', image: '/work/reason-complete.webp', url: 'https://www.reasonstudios.com/shop/product/reason-14-complete' },
       { name: 'Reason Rack', blurb: 'Wire up the legendary Rack\'s instruments and effects, in Reason or inside any DAW.', image: '/work/reason-rack.png', url: 'https://www.reasonstudios.com/reason-rack' },
     ],
+  },
+  {
+    slug: 'all-in',
+    name: 'All In',
+    url: 'https://allinmusic.ai',
+    image: '/work/all-in.webp',
+    imagePosition: 'center',
+    filter: 'product',
+    summary: 'Music distribution built for AI music creators: release to Spotify, Apple Music and 150+ stores, and keep 100% of royalties.',
+    intro: 'Music distribution built for Suno, Udio and every other AI music creator.',
+    body: [
+      'Drop in a track and a Release Assistant fills in the metadata, sorts the AI tags each platform asks for, and generates ISRC and UPC codes. Releases reach Spotify, Apple Music and 150+ other stores in as little as 48 hours, artists keep 100% of their royalties, and music stays live even after they cancel.',
+    ],
+    products: [],
   },
   {
     slug: 'cachedrop',

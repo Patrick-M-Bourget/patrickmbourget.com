@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /arcade
+
+Sitemap: https://www.patrickmbourget.com/sitemap.xml
