@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { companies } from '../../data/work';
+import { pressFor } from '../../data/press';
+import PressList from '../../components/PressList.astro';
 
 export function getStaticPaths() {
   return companies.map((c, i) => ({
@@ -42,6 +44,7 @@ const facts = [
     <div class="stack" style="max-width: 40em;">
       <p class="t-lede">{c.intro}</p>
       {c.body?.map((p) => <p class="body" style="margin: 0;">{p}</p>)}
+      {c.products.length === 0 && <PressList items={pressFor(c.name)} />}
       {c.repo && (
         <div class="row-actions" style="padding-top: 8px;">
           <a href={c.repo} class="btn" target="_blank" rel="noopener noreferrer">View or fork on GitHub ↗</a>
@@ -64,6 +67,7 @@ const facts = [
               <h3 class="t-h4" style="font-size: 24px;">{p.name}</h3>
               <p class="body" style="margin: 0; font-size: 15px;">{p.blurb}</p>
               {p.url && <a href={p.url} class="t-mono t-accent" target="_blank" rel="noopener noreferrer">Product page ↗</a>}
+              <PressList items={pressFor(p.name)} />
             </article>
           ))}
         </div>
