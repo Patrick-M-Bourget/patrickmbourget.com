@@ -34,7 +34,7 @@ const [today, ...earlier] = issues;
     <div>
       {companies.map((c) => (
         <a href={`/work/${c.slug}`} class="work-row">
-          <img src={c.image} alt="" width="200" height="125" loading="lazy" style="width: 200px; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; background: var(--night);" />
+          <img src={c.image} alt="" width="200" height="125" loading="lazy" style={`width: 200px; aspect-ratio: 16 / 10; object-fit: cover; object-position: ${c.imagePosition ?? 'left top'}; background: var(--night);`} />
           <span class="stack-sm" style="gap: 6px;">
             <span class="t-h3" style="font-size: clamp(24px, 2.6vw, 30px);">{c.name}</span>
             <span class="body" style="font-size: 16px;">{c.summary}</span>

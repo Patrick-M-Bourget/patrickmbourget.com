@@ -37,7 +37,7 @@ import { companies, beforeSoftware } from '../../data/work';
           </div>
         ) : (
           <div class="tiles">
-            <a href={`/work/${c.slug}`} class="tile"><img src={c.image} alt={`${c.name} screenshot`} width="400" height="300" loading="lazy" style="object-position: left top; background: var(--night);" /></a>
+            <a href={`/work/${c.slug}`} class="tile"><img src={c.image} alt={`${c.name} screenshot`} width="400" height="300" loading="lazy" style={`object-position: ${c.imagePosition ?? 'left top'}; background: var(--night);`} /></a>
           </div>
         )}
       </section>
