@@ -57,6 +57,7 @@ const facts = [
               {p.image ? <img src={p.image} alt={`${p.name} screenshot`} width="400" height="250" loading="lazy" /> : <span class="ph"><span>{p.name}</span><span class="ph-sub">Screenshot coming</span></span>}
               <h3 class="t-h4" style="font-size: 24px;">{p.name}</h3>
               <p class="body" style="margin: 0; font-size: 15px;">{p.blurb}</p>
+              {p.url && <a href={p.url} class="t-mono t-accent" target="_blank" rel="noopener noreferrer">Product page ↗</a>}
             </article>
           ))}
         </div>

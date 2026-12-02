@@ -3,6 +3,8 @@ export interface Product {
   blurb: string;
   /** Screenshot under public/work/. Without one, a labelled placeholder tile is shown. */
   image?: string;
+  /** Official product page */
+  url?: string;
 }
 
 export interface Company {
@@ -38,11 +40,11 @@ export const companies: Company[] = [
       'The work spans roadmaps for the core platform and mobile app, collaboration tools for artists and teams, and data-informed growth. I support and mentor product managers and run the team on agile practice.',
     ],
     products: [
-      { name: 'Mastering', blurb: 'The core platform: AI mastering for musicians, on the web and on mobile.', image: '/work/landr.png' },
-      { name: 'Stems', blurb: 'Separate any track into vocals, drums, bass and more for remixing, sampling and production.', image: '/work/landr-stems.png' },
-      { name: 'Sampler', blurb: 'Load, edit and play samples with waveform editing, ADSR and a built-in keyboard.', image: '/work/landr-sampler.png' },
-      { name: 'Composer', blurb: 'Scene-based arrangement with chord, bass and melody tracks, DAW sync and AI-assisted ideas.', image: '/work/landr-composer.png' },
-      { name: 'Synth X', blurb: 'A subtractive synth plugin with dual oscillators, filters and a modulation matrix.', image: '/work/landr-synth-x.png' },
+      { name: 'Mastering', blurb: 'AI mastering for musicians: drop in a mix and get a mastered track in seconds, on the web and on mobile.', image: '/work/landr.png', url: 'https://www.landr.com/online-audio-mastering' },
+      { name: 'Stems', blurb: 'An audio separation tool that turns any audio file into cleanly separated stems for remixing, sampling and production.', image: '/work/landr-stems.png', url: 'https://www.landr.com/plugins/landr-stems' },
+      { name: 'Sampler', blurb: 'A sample manager and instrument plugin that searches your own library for the right sound, with waveform editing and a built-in keyboard.', image: '/work/landr-sampler.png', url: 'https://www.landr.com/plugins/landr-sampler' },
+      { name: 'Composer', blurb: 'An AI chord progression generator for writing melodies, basslines and arpeggios, synced to your DAW.', image: '/work/landr-composer.png', url: 'https://www.landr.com/plugins/landr-composer' },
+      { name: 'Synth X', blurb: 'A software synthesizer for sound design, with dual oscillators, filters and a modulation matrix.', image: '/work/landr-synth-x.png', url: 'https://www.landr.com/plugins/landr-synthx' },
       { name: 'Pro Services', blurb: 'A marketplace I designed and launched, connecting musicians with mixing and mastering pros.', image: '/work/pro-services.png' },
     ],
   },
@@ -55,9 +57,9 @@ export const companies: Company[] = [
     summary: 'Pitch correction and vocal alignment plugins: RePitch 2, VocAlign 6 and VocAlign 7.',
     intro: 'Pitch correction and vocal alignment plugins for vocals and instruments.',
     products: [
-      { name: 'VocAlign 7', blurb: 'Align a whole stack of vocals in one pass from a multitrack workspace, with RePitch 2 integration and capture for DAWs without ARA.' },
-      { name: 'RePitch 2', blurb: 'Pitch correction and editing with a visual pitch grid, scale snap, formant shift and macros.', image: '/work/repitch-2.png' },
-      { name: 'VocAlign 6', blurb: 'Timing and pitch alignment for vocals, with match controls and SmartPitch.', image: '/work/vocalign-6.png' },
+      { name: 'VocAlign 7', blurb: 'Align a whole vocal stack in one pass: single-click multitrack processing, track-based controls, SmartPitch and RePitch 2 integration.', image: '/work/vocalign-7.webp', url: 'https://www.synchroarts.com/vocalign' },
+      { name: 'RePitch 2', blurb: 'Shape and tune vocals: pitch correction on a visual pitch grid, scale snap and formant shifting.', image: '/work/repitch-2.png', url: 'https://www.synchroarts.com/repitch' },
+      { name: 'VocAlign 6', blurb: 'Timing and pitch alignment for vocals, with match controls and SmartPitch.', image: '/work/vocalign-6.png', url: 'https://www.synchroarts.com/vocalign' },
     ],
   },
   {
@@ -69,8 +71,8 @@ export const companies: Company[] = [
     summary: 'Reason Complete, and the Reason Rack as a plugin working inside any major DAW.',
     intro: 'Reason Complete and the Reason Rack plugin: the Reason instruments and effects, in Reason or inside any major DAW.',
     products: [
-      { name: 'Reason Complete', blurb: 'The Reason DAW and the Rack plugin with every Reason Studios Rack device, in one license.' },
-      { name: 'Reason Rack', blurb: 'Rack instruments and effects, inside your DAW.', image: '/work/reason-rack.png' },
+      { name: 'Reason Complete', blurb: 'The Reason DAW and the Rack plugin with every Reason Studios Rack device, in one license.', image: '/work/reason-complete.webp', url: 'https://www.reasonstudios.com/shop/product/reason-14-complete' },
+      { name: 'Reason Rack', blurb: 'Wire up the legendary Rack\'s instruments and effects, in Reason or inside any DAW.', image: '/work/reason-rack.png', url: 'https://www.reasonstudios.com/reason-rack' },
     ],
   },
   {
