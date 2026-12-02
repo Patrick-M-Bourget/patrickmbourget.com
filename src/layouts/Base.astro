@@ -28,7 +28,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://www.patrick
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
     <link rel="alternate" type="application/rss+xml" title="The Morning Bounce" href="/digest/rss.xml" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

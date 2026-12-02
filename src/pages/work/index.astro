@@ -23,7 +23,7 @@ import { companies, beforeSoftware } from '../../data/work';
             <h2 id={`g-${c.slug}`} class="t-h3"><a href={`/work/${c.slug}`} style="text-decoration: none;">{c.name}</a></h2>
             {(c.role || c.where) && <span class="t-mono">{[c.role, c.where].filter(Boolean).join(' · ')}</span>}
           </div>
-          <p class="body" style="margin: 0;">{c.intro} <a href={`/work/${c.slug}`} class="link-accent">{c.products.length ? 'Read the case study' : 'More'}</a></p>
+          <p class="body" style="margin: 0;">{c.intro}</p>
         </div>
         {c.products.length > 0 ? (
           <div class="tiles">
