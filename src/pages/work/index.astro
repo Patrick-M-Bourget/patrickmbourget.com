@@ -37,7 +37,11 @@ import { productWork, soloProjects, beforeSoftware } from '../../data/work';
           </div>
         ) : (
           <div class="tiles">
-            <a href={`/work/${c.slug}`} class="tile"><img src={c.image} alt={`${c.name} screenshot`} width="400" height="300" loading="lazy" style={`object-position: ${c.imagePosition ?? 'left top'}; background: var(--night);`} /></a>
+            <a href={`/work/${c.slug}`} class="stack-sm tile" style="gap: 8px; text-decoration: none;">
+              <img src={c.image} alt={`${c.name} screenshot`} width="400" height="300" loading="lazy" style={`object-position: ${c.imagePosition ?? 'left top'}; background: var(--night);`} />
+              <span style="font-weight: 600;">{c.name}</span>
+              <span class="muted" style="font-size: 14px;">{c.summary}</span>
+            </a>
           </div>
         )}
       </section>
