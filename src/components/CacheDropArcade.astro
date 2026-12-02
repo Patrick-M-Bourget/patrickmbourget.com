@@ -1,0 +1,307 @@
+---
+const cta = 'https://cachedrop.io/?utm_source=patrickmbourget.com&utm_medium=referral&utm_campaign=arcade';
+---
+<div class="arcade" data-arcade>
+  <div
+    class="arcade-stage"
+    tabindex="0"
+    role="application"
+    aria-roledescription="game"
+    aria-label="CacheDrop Arcade. Arrow keys to move, Space to fire, P to pause."
+  >
+    <canvas class="arcade-canvas" aria-hidden="true"></canvas>
+
+    <div class="arcade-overlay" data-screen="title">
+      <div class="arcade-panel">
+        <p class="arcade-kicker">CacheDrop Arcade</p>
+        <p class="arcade-headline">Your Mac is almost full.</p>
+        <p class="arcade-text">
+          Blast the caches, installers and leftovers before they reach your drive. Leave the protected folders alone.
+        </p>
+        <p class="arcade-hint arcade-hint-keys">← → to move · Space to fire · P to pause</p>
+        <p class="arcade-hint arcade-hint-touch">Drag to move. You fire while your finger is down.</p>
+        <div class="arcade-actions">
+          <button type="button" class="arcade-btn arcade-btn-primary" data-action="start" data-autofocus>Start</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="arcade-overlay" data-screen="paused" hidden>
+      <div class="arcade-panel">
+        <p class="arcade-headline">Paused</p>
+        <div class="arcade-actions">
+          <button type="button" class="arcade-btn arcade-btn-primary" data-action="resume" data-autofocus>Resume</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="arcade-overlay" data-screen="gameover" hidden>
+      <div class="arcade-panel">
+        <p class="arcade-kicker arcade-kicker-danger">Disk full</p>
+        <p class="arcade-headline">You freed <span data-final>0.0 GB</span>.</p>
+        <p class="arcade-text" data-reason></p>
+        <p class="arcade-record" data-record></p>
+        <div class="arcade-actions">
+          <a class="arcade-btn arcade-btn-primary" href={cta} target="_blank" rel="noopener">Get CacheDrop</a>
+          <button type="button" class="arcade-btn" data-action="start" data-autofocus>Play Again</button>
+        </div>
+        <p class="arcade-small">
+          On your real Mac, CacheDrop finds the caches, leftovers and old files filling it, and clears them safely.
+          Scanning is free.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="arcade-bar">
+    <div class="arcade-bar-buttons">
+      <button type="button" class="arcade-chip" data-action="sound" aria-pressed="false">Sound off</button>
+      <button type="button" class="arcade-chip" data-action="pause" disabled>Pause</button>
+    </div>
+    <p class="arcade-best">Best <span data-best>0.0 GB</span></p>
+  </div>
+  <p class="arcade-sr" aria-live="polite" data-live></p>
+</div>
+
+<script>
+  import { mountArcade } from './game/arcade';
+  document.querySelectorAll<HTMLElement>('[data-arcade]').forEach(mountArcade);
+</script>
+
+<style>
+  .arcade {
+    --arcade-bg: #0b0b10;
+    --arcade-ink: #f5f5f7;
+    --arcade-muted: #a1a1aa;
+    --arcade-accent: #4d97ff;
+    --arcade-danger: #ff6961;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .arcade-stage {
+    position: relative;
+    width: min(100%, calc(78vh * 5 / 4));
+    aspect-ratio: 5 / 4;
+    margin-inline: auto;
+    background: var(--arcade-bg);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    outline: none;
+  }
+
+  .arcade-stage:focus-visible {
+    box-shadow: 0 0 0 3px var(--color-accent), 0 12px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .arcade-stage.is-playing .arcade-canvas {
+    touch-action: none;
+  }
+
+  .arcade-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .arcade-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: var(--space-6);
+    background: rgba(11, 11, 16, 0.72);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    color: var(--arcade-ink);
+    text-align: center;
+  }
+
+  .arcade-overlay[hidden] {
+    display: none;
+  }
+
+  .arcade-panel {
+    max-width: 30rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .arcade-panel p {
+    margin: 0;
+  }
+
+  .arcade-kicker {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--arcade-accent);
+  }
+
+  .arcade-kicker-danger {
+    color: var(--arcade-danger);
+  }
+
+  .arcade-headline {
+    font-size: clamp(1.375rem, 4vw, 1.875rem);
+    font-weight: 600;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
+  }
+
+  .arcade-text {
+    color: var(--arcade-muted);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .arcade-record {
+    color: var(--arcade-ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .arcade-hint {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--arcade-muted);
+  }
+
+  .arcade-hint-touch {
+    display: none;
+    font-family: inherit;
+    font-size: var(--text-sm);
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .arcade-hint-keys {
+      display: none;
+    }
+    .arcade-hint-touch {
+      display: block;
+    }
+  }
+
+  .arcade-small {
+    color: var(--arcade-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    max-width: 24rem;
+  }
+
+  .arcade-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .arcade-btn {
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: var(--arcade-ink);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .arcade-btn:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  .arcade-btn-primary {
+    background: var(--arcade-accent);
+    border-color: var(--arcade-accent);
+    color: var(--arcade-bg);
+  }
+
+  .arcade-btn-primary:hover {
+    background: #6aa8ff;
+    border-color: #6aa8ff;
+  }
+
+  .arcade-btn:focus-visible,
+  .arcade-chip:focus-visible {
+    outline: 2px solid var(--arcade-ink);
+    outline-offset: 2px;
+  }
+
+  .arcade-bar {
+    width: min(100%, calc(78vh * 5 / 4));
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .arcade-bar-buttons {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .arcade-chip {
+    font: inherit;
+    font-size: 0.8125rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: var(--glass-bg);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .arcade-chip[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .arcade-chip:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  .arcade-best {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
+  .arcade-best span {
+    font-family: var(--font-mono);
+    color: var(--color-text);
+  }
+
+  .arcade-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 560px) {
+    .arcade-stage,
+    .arcade-bar {
+      width: 100%;
+    }
+    .arcade-stage {
+      aspect-ratio: 3 / 4;
+    }
+    .arcade-overlay {
+      padding: var(--space-4);
+    }
+  }
+</style>
