@@ -54,7 +54,7 @@ const facts = [
         <div class="products">
           {c.products.map((p) => (
             <article class="stack-sm" style="gap: 10px;">
-              <img src={p.image} alt={`${p.name} screenshot`} width="400" height="250" loading="lazy" />
+              {p.image ? <img src={p.image} alt={`${p.name} screenshot`} width="400" height="250" loading="lazy" /> : <span class="ph"><span>{p.name}</span><span class="ph-sub">Screenshot coming</span></span>}
               <h3 class="t-h4" style="font-size: 24px;">{p.name}</h3>
               <p class="body" style="margin: 0; font-size: 15px;">{p.blurb}</p>
             </article>
@@ -76,6 +76,8 @@ const facts = [
   .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px 32px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 18px 0; }
   .hero-img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: left top; background: var(--night); }
   .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 32px; }
+  .ph { aspect-ratio: 16 / 10; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 14px; box-sizing: border-box; background: var(--tape); color: var(--tape-ink); font-family: var(--font-mono); font-size: 13px; }
+  .ph-sub { color: var(--tape-muted); font-size: 11px; }
   .products img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
   .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 2px solid var(--ink); padding-top: 20px; text-decoration: none; }
   .next-name { font-family: var(--font-display); font-stretch: var(--stretch-display); font-weight: 800; font-size: clamp(40px, 6vw, 64px); line-height: 0.9; text-transform: uppercase; }

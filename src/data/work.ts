@@ -1,7 +1,8 @@
 export interface Product {
   name: string;
   blurb: string;
-  image: string;
+  /** Screenshot under public/work/. Without one, a labelled placeholder tile is shown. */
+  image?: string;
 }
 
 export interface Company {
@@ -51,9 +52,10 @@ export const companies: Company[] = [
     url: 'https://www.synchroarts.com',
     image: '/work/repitch-2.png',
     filter: 'product',
-    summary: 'Pitch correction and vocal alignment plugins: RePitch 2 and VocAlign 6.',
+    summary: 'Pitch correction and vocal alignment plugins: RePitch 2, VocAlign 6 and VocAlign 7.',
     intro: 'Pitch correction and vocal alignment plugins for vocals and instruments.',
     products: [
+      { name: 'VocAlign 7', blurb: 'Align a whole stack of vocals in one pass from a multitrack workspace, with RePitch 2 integration and capture for DAWs without ARA.' },
       { name: 'RePitch 2', blurb: 'Pitch correction and editing with a visual pitch grid, scale snap, formant shift and macros.', image: '/work/repitch-2.png' },
       { name: 'VocAlign 6', blurb: 'Timing and pitch alignment for vocals, with match controls and SmartPitch.', image: '/work/vocalign-6.png' },
     ],
@@ -64,9 +66,10 @@ export const companies: Company[] = [
     url: 'https://www.reasonstudios.com',
     image: '/work/reason-rack.png',
     filter: 'product',
-    summary: 'The Reason Rack as a plugin, working inside any major DAW.',
-    intro: 'The full Reason Rack of instruments and effects, as a plugin that works in any major DAW.',
+    summary: 'Reason Complete, and the Reason Rack as a plugin working inside any major DAW.',
+    intro: 'Reason Complete and the Reason Rack plugin: the Reason instruments and effects, in Reason or inside any major DAW.',
     products: [
+      { name: 'Reason Complete', blurb: 'The Reason DAW and the Rack plugin with every Reason Studios Rack device, in one license.' },
       { name: 'Reason Rack', blurb: 'Rack instruments and effects, inside your DAW.', image: '/work/reason-rack.png' },
     ],
   },
