@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { companies, beforeSoftware } from '../../data/work';
+import { productWork, soloProjects, beforeSoftware } from '../../data/work';
 ---
 <Base title="Work" section="work" description="Product leadership on software for musicians, producers and audio pros, from LANDR to CacheDrop, and the studio years before.">
   <section class="wrap split" style="padding-block: 40px 56px; align-items: end;">
@@ -11,12 +11,12 @@ import { companies, beforeSoftware } from '../../data/work';
   <div class="wrap row-actions" role="group" aria-label="Filter work" style="padding-bottom: 24px;">
     <button type="button" class="chip" aria-pressed="true" data-filter="all">All</button>
     <button type="button" class="chip" aria-pressed="false" data-filter="product">Product</button>
-    <button type="button" class="chip" aria-pressed="false" data-filter="other">Other</button>
+    <button type="button" class="chip" aria-pressed="false" data-filter="solo">Solo</button>
     <button type="button" class="chip" aria-pressed="false" data-filter="studio">Studio</button>
   </div>
 
   <div class="wrap" style="padding-top: 32px;">
-    {companies.map((c) => (
+    {productWork.map((c) => (
       <section class="group" data-kind={c.filter} aria-labelledby={`g-${c.slug}`}>
         <div class="group-head">
           <div class="stack-sm" style="gap: 8px;">
@@ -42,6 +42,22 @@ import { companies, beforeSoftware } from '../../data/work';
         )}
       </section>
     ))}
+
+    <section class="group" data-kind="solo" id="solo-projects" aria-labelledby="g-solo">
+      <div class="group-head">
+        <h2 id="g-solo" class="t-h3">Solo projects</h2>
+        <p class="body" style="margin: 0;">Things I make on my own time.</p>
+      </div>
+      <div class="tiles">
+        {soloProjects.map((c) => (
+          <a href={`/work/${c.slug}`} class="stack-sm tile" style="gap: 8px; text-decoration: none;">
+            <img src={c.image} alt="" width="400" height="300" loading="lazy" style={`object-position: ${c.imagePosition ?? 'left top'}; background: var(--night);`} />
+            <span style="font-weight: 600;">{c.name}</span>
+            <span class="muted" style="font-size: 14px;">{c.summary}</span>
+          </a>
+        ))}
+      </div>
+    </section>
 
     <section class="group" data-kind="studio" id="before-software" aria-labelledby="g-before">
       <div class="group-head">

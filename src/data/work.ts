@@ -24,8 +24,8 @@ export interface Company {
   /** CSS object-position for crops of `image`; defaults to top left */
   imagePosition?: string;
   products: Product[];
-  /** product: work for a company; other: side projects */
-  filter: 'product' | 'other';
+  /** product: work for a company; solo: my own projects */
+  filter: 'product' | 'solo';
 }
 
 export const companies: Company[] = [
@@ -104,10 +104,10 @@ export const companies: Company[] = [
   {
     slug: 'cachedrop',
     name: 'CacheDrop',
-    role: 'Product leadership',
+    role: 'Solo project',
     url: 'https://cachedrop.io',
     image: '/work/cachedrop.webp',
-    filter: 'product',
+    filter: 'solo',
     summary:
       'A Mac storage cleaner that safely clears the caches, leftovers and old files that pile up around sessions and projects.',
     intro:
@@ -124,7 +124,7 @@ export const companies: Company[] = [
     role: 'Solo project',
     repo: 'https://github.com/Patrick-M-Bourget/fantasy-vibe',
     image: '/work/fantasy-vibe.webp',
-    filter: 'other',
+    filter: 'solo',
     summary: 'A fantasy football draft assistant: tiered cheat sheet, live draft copilot and mock draft simulator on one ranking engine.',
     intro: 'A personal fantasy football draft assistant, built to reuse every season.',
     body: [
@@ -135,7 +135,7 @@ export const companies: Company[] = [
   },
 ];
 
-export const otherProjects = companies.filter((c) => c.filter === 'other');
+export const soloProjects = companies.filter((c) => c.filter === 'solo');
 export const productWork = companies.filter((c) => c.filter === 'product');
 
 export const beforeSoftware = [

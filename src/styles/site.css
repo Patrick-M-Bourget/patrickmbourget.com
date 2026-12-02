@@ -114,6 +114,19 @@ body { margin: 0; }
   .work-row .role, .work-row .arr { display: none; }
 }
 
+/* Two or more small projects sharing one row */
+.solo-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 40px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.solo-item { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 20px; align-items: center; padding: 20px 12px; margin: 0 -12px; text-decoration: none; transition: background .15s ease; }
+.solo-item:hover { background: #F5F5F3; }
+.solo-item img { width: 160px; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--night); display: block; }
+.solo-item .arr { color: var(--accent); font-size: 0.8em; display: inline-block; transition: transform .15s ease; }
+.solo-item:hover .arr { transform: translateX(4px); }
+@media (max-width: 720px) {
+  .solo-item { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
+  .solo-item img { width: 112px; }
+  .solo-row .solo-item + .solo-item { border-top: 1px solid var(--rule); }
+}
+
 /* Spotify embed, loaded on request */
 .embed { background: var(--night-raised); color: var(--night-ink); border-radius: 12px; min-height: 352px; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; gap: var(--space-4); }
 
