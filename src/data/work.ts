@@ -11,6 +11,8 @@ export interface WorkItem {
   slug?: string;
   /** Product/Design: full description for detail page; falls back to description if missing */
   longDescription?: string;
+  /** Show the CacheDrop Arcade game on the detail page and a "Playable" badge on the card */
+  game?: boolean;
 }
 
 export interface FeaturedAlbum {
@@ -21,6 +23,18 @@ export interface FeaturedAlbum {
 
 export const work: WorkItem[] = [
   // Product leadership
+  {
+    title: 'CacheDrop — Mac storage cleaner',
+    description:
+      'A native Mac app that finds the caches, leftovers and old files filling your Mac, and clears them safely. Try the arcade version.',
+    category: 'product',
+    href: 'https://cachedrop.io',
+    image: '/work/cachedrop-arcade.png',
+    slug: 'cachedrop',
+    game: true,
+    longDescription:
+      'CacheDrop is a native SwiftUI storage cleaner for macOS, made for music producers, developers and video editors. It finds the space you can reclaim (package caches, Xcode DerivedData, render and sample caches, old installers) and cleans only what you choose, sending items to the Trash so changing your mind is one drag away. I designed and built it. The arcade game above is the playful version: blast the junk, keep your protected folders safe.',
+  },
   {
     title: 'LANDR — AI-powered mastering & creative tools',
     description:

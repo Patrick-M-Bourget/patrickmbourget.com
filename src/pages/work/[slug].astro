@@ -2,6 +2,7 @@
 import BaseLayout from '../../components/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import CacheDropArcade from '../../components/CacheDropArcade.astro';
 import { work } from '../../data/work';
 
 export function getStaticPaths() {
@@ -27,7 +28,9 @@ const canonical = `https://patrickmbourget.com/work/${project.slug}`;
         <p class="project-detail-back">
           <a href="/#work">Back to Work</a>
         </p>
-        {project.image ? (
+        {project.game ? (
+          <CacheDropArcade />
+        ) : project.image ? (
           <div class="project-detail-hero">
             <img src={project.image} alt="" width="720" height="400" />
           </div>

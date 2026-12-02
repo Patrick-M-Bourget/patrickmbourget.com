@@ -235,6 +235,20 @@ main .section:last-child {
   color: var(--color-text);
 }
 
+/* "Playable" badge on a project card image */
+.project-card-badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #4d97ff;
+  color: #0b0b10;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 /* Header */
 .site-header {
   padding-block: var(--space-2);
@@ -372,6 +386,7 @@ main .section:last-child {
 }
 
 .project-card-image-wrap {
+  position: relative;
   aspect-ratio: 16 / 10;
   background: rgba(0, 0, 0, 0.06);
   overflow: hidden;

@@ -5,15 +5,17 @@ interface Props {
   image?: string;
   slug?: string;
   href?: string;
+  badge?: string;
 }
 
-const { title, description, image, slug, href } = Astro.props;
+const { title, description, image, slug, href, badge } = Astro.props;
 ---
 {slug ? (
   <a href={`/work/${slug}`} class="project-card" aria-label={`View project: ${title}`}>
     {image ? (
       <div class="project-card-image-wrap">
         <img src={image} alt="" width="400" height="250" loading="lazy" />
+        {badge ? <span class="project-card-badge">{badge}</span> : null}
       </div>
     ) : (
       <div class="project-card-image-wrap" aria-hidden="true" />
@@ -21,7 +23,7 @@ const { title, description, image, slug, href } = Astro.props;
     <div class="project-card-body">
       <h3 class="project-card-title">{title}</h3>
       <p class="project-card-desc">{description}</p>
-      <span class="project-card-link">View project</span>
+      <span class="project-card-link">{badge ? 'Play the game' : 'View project'}</span>
     </div>
   </a>
 ) : (
