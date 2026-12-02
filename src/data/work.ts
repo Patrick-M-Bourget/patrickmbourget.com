@@ -18,6 +18,8 @@ export interface Company {
   role?: string;
   where?: string;
   url?: string;
+  /** Public source code, e.g. a GitHub repository */
+  repo?: string;
   image: string;
   /** CSS object-position for crops of `image`; defaults to top left */
   imagePosition?: string;
@@ -120,6 +122,7 @@ export const companies: Company[] = [
     slug: 'fantasy-vibe',
     name: 'Fantasy Vibe',
     role: 'Solo project',
+    repo: 'https://github.com/Patrick-M-Bourget/fantasy-vibe',
     image: '/work/fantasy-vibe.webp',
     filter: 'other',
     summary: 'A fantasy football draft assistant: tiered cheat sheet, live draft copilot and mock draft simulator on one ranking engine.',
