@@ -38,7 +38,7 @@ export const companies: Company[] = [
     image: '/work/landr.webp',
     filter: 'product',
     summary:
-      'Roadmaps for the core platform and mobile, collaboration tools and growth. LANDR Studio, Mastering and Mastering Plugin Pro, ReHance, Stems, Sampler, Chromatic, Composer, Synth X, FX Suite, and LANDR Network, a marketplace I designed and launched.',
+      'Roadmaps for the core platform and mobile, collaboration tools and growth. LANDR Studio, Mastering and Mastering Plugin Pro, the mobile app and collaboration tools, ReHance, Stems, Sampler, Chromatic, Composer, Synth X, FX Suite, and LANDR Network, a marketplace I designed and launched.',
     intro:
       'I lead product at LANDR, the market leader in AI-powered cloud mastering for musicians and audio professionals.',
     body: [
@@ -47,6 +47,8 @@ export const companies: Company[] = [
     products: [
       { name: 'Mastering', blurb: 'AI mastering for musicians: drop in a mix and get a mastered track in seconds, on the web and on mobile.', image: '/work/landr.webp', url: 'https://www.landr.com/online-audio-mastering' },
       { name: 'Mastering Plugin Pro', blurb: 'LANDR\'s AI mastering engine inside your DAW, with real-time processing and full control over styles, EQ, dynamics and stereo width. A streamlined SE edition comes with LANDR Studio.', image: '/work/landr-mastering-plugin.webp', url: 'https://www.landr.com/plugins/mastering-plugin' },
+      { name: 'Mobile App', blurb: 'LANDR for iOS and Android: master, annotate and release music, and work with collaborators on the go.', image: '/work/landr-mobile.webp', url: 'https://www.landr.com/mobile-app' },
+      { name: 'Collaboration', blurb: 'Share tracks, annotate them together, and message or video chat with collaborators, free on web and mobile.', image: '/work/landr-collaboration.webp', url: 'https://www.landr.com/music-collaboration' },
       { name: 'ReHance', blurb: 'AI vocal restoration in your DAW: removes background noise, reverb and bleed from recorded tracks.', image: '/work/landr-rehance.webp', url: 'https://www.landr.com/plugins/landr-rehance' },
       { name: 'Stems', blurb: 'An audio separation tool that turns any audio file into cleanly separated stems for remixing, sampling and production.', image: '/work/landr-stems.webp', url: 'https://www.landr.com/plugins/landr-stems' },
       { name: 'Sampler', blurb: 'A sample manager and instrument plugin that searches your own library for the right sound, with waveform editing and a built-in keyboard.', image: '/work/landr-sampler.webp', url: 'https://www.landr.com/plugins/landr-sampler' },
