@@ -77,10 +77,11 @@ export const companies: Company[] = [
     url: 'https://www.reasonstudios.com',
     image: '/work/reason-rack.png',
     filter: 'product',
-    summary: 'Part of LANDR. Reason Complete, and the Reason Rack as a plugin working inside any major DAW.',
-    intro: 'Reason Complete and the Reason Rack plugin: the Reason instruments and effects, in Reason or inside any major DAW.',
+    summary: 'Part of LANDR. Reason 14, Reason Complete, and the Reason Rack as a plugin working inside any major DAW.',
+    intro: 'Reason 14, Reason Complete and the Reason Rack plugin: the Reason DAW, instruments and effects, in Reason or inside any major DAW.',
     body: ['I led product end to end: discovery, design exploration, development and go-to-market.'],
     products: [
+      { name: 'Reason 14', blurb: 'The Reason DAW redesigned around your tracks: a track-centric workflow, major sequencer improvements and the new RV-9 Reverb Station.', image: '/work/reason-14.webp', url: 'https://www.reasonstudios.com/new-in-14' },
       { name: 'Reason Complete', blurb: 'The Reason DAW and the Rack plugin with every Reason Studios Rack device, in one license.', image: '/work/reason-complete.webp', url: 'https://www.reasonstudios.com/shop/product/reason-14-complete' },
       { name: 'Reason Rack', blurb: 'Wire up the legendary Rack\'s instruments and effects, in Reason or inside any DAW.', image: '/work/reason-rack.png', url: 'https://www.reasonstudios.com/reason-rack' },
     ],
