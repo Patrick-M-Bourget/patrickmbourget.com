@@ -22,7 +22,8 @@ export interface Company {
   /** CSS object-position for crops of `image`; defaults to top left */
   imagePosition?: string;
   products: Product[];
-  filter: 'product';
+  /** product: work for a company; other: side projects */
+  filter: 'product' | 'other';
 }
 
 export const companies: Company[] = [
@@ -115,7 +116,24 @@ export const companies: Company[] = [
     ],
     products: [],
   },
+  {
+    slug: 'fantasy-vibe',
+    name: 'Fantasy Vibe',
+    role: 'Solo project',
+    image: '/work/fantasy-vibe.webp',
+    filter: 'other',
+    summary: 'A fantasy football draft assistant: tiered cheat sheet, live draft copilot and mock draft simulator on one ranking engine.',
+    intro: 'A personal fantasy football draft assistant, built to reuse every season.',
+    body: [
+      'Three tools share one ranking engine that blends average draft position with value over a replacement player: a tiered pre-draft cheat sheet, a live draft copilot that flags the best value for what your roster still needs, and a mock draft simulator for practice runs.',
+      'It pulls real NFL data from free sources (Sleeper, nflverse and Fantasy Football Calculator) and runs as a static React app with no backend.',
+    ],
+    products: [],
+  },
 ];
+
+export const otherProjects = companies.filter((c) => c.filter === 'other');
+export const productWork = companies.filter((c) => c.filter === 'product');
 
 export const beforeSoftware = [
   { org: 'Native Instruments', role: 'Product specialist' },
