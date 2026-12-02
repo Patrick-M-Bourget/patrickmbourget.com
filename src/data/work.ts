@@ -35,22 +35,26 @@ export const companies: Company[] = [
     role: 'VP of Product',
     where: 'Montreal',
     url: 'https://www.landr.com',
-    image: '/work/landr.png',
+    image: '/work/landr.webp',
     filter: 'product',
     summary:
-      'Roadmaps for the core platform and mobile, collaboration tools and growth. Mastering, Stems, Sampler, Composer, Synth X, and LANDR Network, a marketplace I designed and launched.',
+      'Roadmaps for the core platform and mobile, collaboration tools and growth. LANDR Studio, Mastering and its plugin, Stems, Sampler, Chromatic, Composer, Synth X, FX Suite, and LANDR Network, a marketplace I designed and launched.',
     intro:
       'I lead product at LANDR, the market leader in AI-powered cloud mastering for musicians and audio professionals.',
     body: [
       'The work spans roadmaps for the core platform and mobile app, collaboration tools for artists and teams, and data-informed growth. I support and mentor product managers and run the team on agile practice.',
     ],
     products: [
-      { name: 'Mastering', blurb: 'AI mastering for musicians: drop in a mix and get a mastered track in seconds, on the web and on mobile.', image: '/work/landr.png', url: 'https://www.landr.com/online-audio-mastering' },
-      { name: 'Stems', blurb: 'An audio separation tool that turns any audio file into cleanly separated stems for remixing, sampling and production.', image: '/work/landr-stems.png', url: 'https://www.landr.com/plugins/landr-stems' },
-      { name: 'Sampler', blurb: 'A sample manager and instrument plugin that searches your own library for the right sound, with waveform editing and a built-in keyboard.', image: '/work/landr-sampler.png', url: 'https://www.landr.com/plugins/landr-sampler' },
-      { name: 'Composer', blurb: 'An AI chord progression generator for writing melodies, basslines and arpeggios, synced to your DAW.', image: '/work/landr-composer.png', url: 'https://www.landr.com/plugins/landr-composer' },
-      { name: 'Synth X', blurb: 'A software synthesizer for sound design, with dual oscillators, filters and a modulation matrix.', image: '/work/landr-synth-x.png', url: 'https://www.landr.com/plugins/landr-synthx' },
-      { name: 'LANDR Network', blurb: 'A marketplace I designed and launched as Pro Services, connecting musicians with songwriters, producers, session players and mixing and mastering engineers.', image: '/work/pro-services.png', url: 'https://www.landr.com/network' },
+      { name: 'Mastering', blurb: 'AI mastering for musicians: drop in a mix and get a mastered track in seconds, on the web and on mobile.', image: '/work/landr.webp', url: 'https://www.landr.com/online-audio-mastering' },
+      { name: 'Mastering Plugin', blurb: 'LANDR\'s AI mastering engine inside your DAW, for quick, personalized masters without leaving the session.', image: '/work/landr-mastering-plugin.webp', url: 'https://www.landr.com/plugins/mastering-plugin' },
+      { name: 'Stems', blurb: 'An audio separation tool that turns any audio file into cleanly separated stems for remixing, sampling and production.', image: '/work/landr-stems.webp', url: 'https://www.landr.com/plugins/landr-stems' },
+      { name: 'Sampler', blurb: 'A sample manager and instrument plugin that searches your own library for the right sound, with waveform editing and a built-in keyboard.', image: '/work/landr-sampler.webp', url: 'https://www.landr.com/plugins/landr-sampler' },
+      { name: 'Chromatic', blurb: 'A sampler and instrument plugin that turns playable loops into finished parts.', image: '/work/landr-chromatic.webp', url: 'https://www.landr.com/plugins/chromatic' },
+      { name: 'Composer', blurb: 'An AI chord progression generator for writing melodies, basslines and arpeggios, synced to your DAW.', image: '/work/landr-composer.webp', url: 'https://www.landr.com/plugins/landr-composer' },
+      { name: 'Synth X', blurb: 'A software synthesizer for sound design, with dual oscillators, filters and a modulation matrix.', image: '/work/landr-synth-x.webp', url: 'https://www.landr.com/plugins/landr-synthx' },
+      { name: 'FX Suite', blurb: 'Multi-effect plugins tuned for vocals, electric and acoustic guitar, bass and beats.', image: '/work/landr-fx-suite.webp', url: 'https://www.landr.com/plugins/landr-fx-suite' },
+      { name: 'LANDR Studio', blurb: 'The subscription that brings it together: plugins, samples, unlimited AI mastering and distribution.', image: '/work/landr-studio.webp', url: 'https://www.landr.com/pricing/studio' },
+      { name: 'LANDR Network', blurb: 'A marketplace I designed and launched as Pro Services, connecting musicians with songwriters, producers, session players and mixing and mastering engineers.', image: '/work/pro-services.webp', url: 'https://www.landr.com/network' },
     ],
   },
   {
@@ -58,7 +62,7 @@ export const companies: Company[] = [
     name: 'Synchro Arts',
     role: 'VP of Product',
     url: 'https://www.synchroarts.com',
-    image: '/work/repitch-2.png',
+    image: '/work/repitch-2.webp',
     filter: 'product',
     summary: 'Part of LANDR. Vocal alignment, tuning and processing: VocAlign 7, Revoice Pro 5, RePitch 2 and VocAlign 6.',
     intro: 'Vocal alignment, pitch correction and processing tools for vocals and instruments.',
@@ -66,8 +70,8 @@ export const companies: Company[] = [
     products: [
       { name: 'VocAlign 7', blurb: 'Align a whole vocal stack in one pass: single-click multitrack processing, track-based controls, SmartPitch and RePitch 2 integration.', image: '/work/vocalign-7.webp', url: 'https://www.synchroarts.com/vocalign' },
       { name: 'Revoice Pro 5', blurb: 'A studio toolbox for vocals: alignment, pitch and timing correction, and vocal doubling.', image: '/work/revoice-pro-5.webp', url: 'https://www.synchroarts.com/products/revoice-pro-5' },
-      { name: 'RePitch 2', blurb: 'Shape and tune vocals: pitch correction on a visual pitch grid, scale snap and formant shifting.', image: '/work/repitch-2.png', url: 'https://www.synchroarts.com/repitch' },
-      { name: 'VocAlign 6', blurb: 'Timing and pitch alignment for vocals, with match controls and SmartPitch.', image: '/work/vocalign-6.png', url: 'https://www.synchroarts.com/vocalign' },
+      { name: 'RePitch 2', blurb: 'Shape and tune vocals: pitch correction on a visual pitch grid, scale snap and formant shifting.', image: '/work/repitch-2.webp', url: 'https://www.synchroarts.com/repitch' },
+      { name: 'VocAlign 6', blurb: 'Timing and pitch alignment for vocals, with match controls and SmartPitch.', image: '/work/vocalign-6.webp', url: 'https://www.synchroarts.com/vocalign' },
     ],
   },
   {
@@ -75,7 +79,7 @@ export const companies: Company[] = [
     name: 'Reason Studios',
     role: 'VP of Product',
     url: 'https://www.reasonstudios.com',
-    image: '/work/reason-rack.png',
+    image: '/work/reason-rack.webp',
     filter: 'product',
     summary: 'Part of LANDR. Reason 14, Reason Complete, and the Reason Rack as a plugin working inside any major DAW.',
     intro: 'Reason 14, Reason Complete and the Reason Rack plugin: the Reason DAW, instruments and effects, in Reason or inside any major DAW.',
@@ -83,7 +87,7 @@ export const companies: Company[] = [
     products: [
       { name: 'Reason 14', blurb: 'The Reason DAW redesigned around your tracks: a track-centric workflow, major sequencer improvements and the new RV-9 Reverb Station.', image: '/work/reason-14.webp', url: 'https://www.reasonstudios.com/new-in-14' },
       { name: 'Reason Complete', blurb: 'The Reason DAW and the Rack plugin with every Reason Studios Rack device, in one license.', image: '/work/reason-complete.webp', url: 'https://www.reasonstudios.com/shop/product/reason-14-complete' },
-      { name: 'Reason Rack', blurb: 'Wire up the legendary Rack\'s instruments and effects, in Reason or inside any DAW.', image: '/work/reason-rack.png', url: 'https://www.reasonstudios.com/reason-rack' },
+      { name: 'Reason Rack', blurb: 'Wire up the legendary Rack\'s instruments and effects, in Reason or inside any DAW.', image: '/work/reason-rack.webp', url: 'https://www.reasonstudios.com/reason-rack' },
     ],
   },
   {
@@ -114,7 +118,7 @@ export const companies: Company[] = [
     intro:
       'A native Mac storage cleaner that finds the caches, leftovers and old files filling your Mac, and clears them safely.',
     body: [
-      'I led product end to end: discovery, design exploration, development and go-to-market.',
+      'Designed and built solo: discovery, design exploration, development and go-to-market.',
       'Made for music producers, developers and video editors. Everything it removes goes to the Trash first, so changing your mind is one drag away.',
     ],
     products: [],
