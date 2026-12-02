@@ -56,11 +56,11 @@ export const companies: Company[] = [
   {
     slug: 'synchro-arts',
     name: 'Synchro Arts',
-    role: 'Product leadership',
+    role: 'VP of Product',
     url: 'https://www.synchroarts.com',
     image: '/work/repitch-2.png',
     filter: 'product',
-    summary: 'Vocal alignment, tuning and processing: VocAlign 7, Revoice Pro 5, RePitch 2 and VocAlign 6.',
+    summary: 'Part of LANDR. Vocal alignment, tuning and processing: VocAlign 7, Revoice Pro 5, RePitch 2 and VocAlign 6.',
     intro: 'Vocal alignment, pitch correction and processing tools for vocals and instruments.',
     body: ['I led product end to end: discovery, design exploration, development and go-to-market.'],
     products: [
@@ -73,11 +73,11 @@ export const companies: Company[] = [
   {
     slug: 'reason-studios',
     name: 'Reason Studios',
-    role: 'Product leadership',
+    role: 'VP of Product',
     url: 'https://www.reasonstudios.com',
     image: '/work/reason-rack.png',
     filter: 'product',
-    summary: 'Reason Complete, and the Reason Rack as a plugin working inside any major DAW.',
+    summary: 'Part of LANDR. Reason Complete, and the Reason Rack as a plugin working inside any major DAW.',
     intro: 'Reason Complete and the Reason Rack plugin: the Reason instruments and effects, in Reason or inside any major DAW.',
     body: ['I led product end to end: discovery, design exploration, development and go-to-market.'],
     products: [
