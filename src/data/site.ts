@@ -6,6 +6,7 @@ export const links = {
 export const nav = [
   { key: 'work', href: '/work', label: 'Work' },
   { key: 'digest', href: '/digest', label: 'The Morning Bounce' },
+  { key: 'bench', href: '/local-models', label: 'Local models' },
   { key: 'audio', href: '/audio', label: 'Liner notes' },
   { key: 'about', href: '/about', label: 'About' },
 ] as const;
