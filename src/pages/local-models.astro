@@ -16,7 +16,8 @@ const xTicks = [1, 2, 5, 10, 20, 30];
 const yTicks = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1];
 // hand-placed direct labels so neighbours don't collide: [dx, dy, anchor]
 const place: Record<string, [number, number, string]> = {
-  'sonnet|Hermes Agent': [14, 18, 'start'],
+  'sonnet|Hermes Agent': [-12, 22, 'start'],
+  'haiku|Hermes Agent': [14, 5, 'start'],
   'qwen38splash|Hermes Agent': [-14, -12, 'end'],
   'qwen38splash|OpenCode': [-14, 26, 'end'],
   'qwen36splash|OpenCode': [-12, 28, 'end'],
@@ -74,7 +75,7 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
         <span class="t-mono">CLOUD REFERENCE</span>
         <span class="num" style="color: var(--cloud);">{pct(cloud.rate)}</span>
         <span class="t-h4">{cloud.name}</span>
-        <p class="body">Every ticket, in about {cloud.minutesPerSolved} minutes each. This set is too easy for the cloud's best; the next one adds harder tickets so there is room at the top.</p>
+        <p class="body">Every ticket, in about {cloud.minutesPerSolved} minutes each. Claude Haiku, the small cloud model, also passed all ten. This set is too easy for the cloud; harder tickets are being added so there is room at the top.</p>
       </div>
     </div>
   </section>
@@ -220,7 +221,7 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
     </div>
     <div class="stack">
       <p class="body" style="margin: 0;"><strong>Small numbers.</strong> Ten tickets, one or two runs each. A one-ticket gap is within the noise; the intervals say so.</p>
-      <p class="body" style="margin: 0;"><strong>Written with Claude's help.</strong> The projects and tickets were drafted with Claude, which may favour Claude models. The cloud reference is a Claude model, so treat its lead with that in mind.</p>
+      <p class="body" style="margin: 0;"><strong>Written with Claude's help.</strong> The projects and tickets were drafted with Claude, which may favour Claude models. Both cloud references are Claude models, so treat their lead with that in mind.</p>
       <p class="body" style="margin: 0;"><strong>Harness and model together.</strong> A score belongs to a model in a harness. In this set the harness mattered less than the model: each model scored within one ticket of itself across Hermes Agent and OpenCode.</p>
       <p class="body" style="margin: 0;"><strong>Coming next.</strong> A fuller set of about 30 tickets with harder ones, a browser game project, a Mac app and an audio library, screenshots of every result side by side, and a blind "would I ship this?" score kept apart from the test score.</p>
     </div>

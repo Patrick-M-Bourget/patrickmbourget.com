@@ -166,6 +166,96 @@
    "peakGb": null
   },
   {
+   "model": "haiku",
+   "name": "Claude Haiku 5.5",
+   "kind": "cloud",
+   "config": "Anthropic API",
+   "params": "\u2013",
+   "harness": "Hermes Agent",
+   "results": {
+    "ledger-feature-harbour-import": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 2.6
+     }
+    ],
+    "ledger-feature-split-transactions": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 3.2
+     }
+    ],
+    "ledger-feature-subscriptions": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 2.2
+     }
+    ],
+    "ledger-fix-overlap-duplicates": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 0.5
+     }
+    ],
+    "ledger-fix-yearly-budget-cents": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 0.6
+     }
+    ],
+    "pantry-build-print-week": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 2.8
+     }
+    ],
+    "pantry-feature-import-text": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 1.7
+     }
+    ],
+    "pantry-feature-staples": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 2.5
+     }
+    ],
+    "pantry-fix-sunday-evening": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 0.8
+     }
+    ],
+    "pantry-fix-unit-merge": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 0.6
+     }
+    ]
+   },
+   "passed": 10,
+   "attempts": 10,
+   "runs": 1,
+   "rate": 1.0,
+   "lo": 0.7224598312333834,
+   "hi": 1,
+   "medianMinutes": 2.2,
+   "minutesPerSolved": 1.8,
+   "medianToolCalls": 40,
+   "peakGb": null
+  },
+  {
    "model": "qwen38splash",
    "name": "Qwen3.8 27B",
    "kind": "local",
