@@ -141,7 +141,7 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
           <tbody>
             {data.entries.map((e) => (
               <tr>
-                <td><div class="mname"><span class="dot" style={`background: ${colour(e)};`}></span><span><strong>{e.name}</strong><br /><span class="t-mono">{e.kind === 'cloud' ? 'cloud' : `${e.params} · ${e.config}`}</span></span></div></td>
+                <td class="model"><span class="nm"><span class="dot" style={`background: ${colour(e)};`}></span><strong>{e.name}</strong></span><br /><span class="t-mono sub">{e.kind === 'cloud' ? 'cloud' : `${e.params} · ${e.config}`}</span></td>
                 <td class="nowrap">{e.harness}{e.runs > 1 && <span class="t-mono"><br />{e.runs} runs</span>}</td>
                 <td class="n"><strong>{e.passed}/{e.attempts}</strong></td>
                 <td class="n">{pct(e.lo)}–{pct(e.hi)}</td>
@@ -268,8 +268,10 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
   .board td { border-color: var(--accent-rule); }
   .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .nowrap { white-space: nowrap; }
-  .mname { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 10px; align-items: start; min-width: 220px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: calc((1.55em - 10px) / 2); }
+  .board td.model { min-width: 240px; }
+  .nm { white-space: nowrap; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; vertical-align: 0.05em; }
+  .board .sub { display: inline-block; padding-left: 20px; }
   .board .t-mono { font-size: 12px; }
 
   .matrix td:first-child { min-width: 260px; }
