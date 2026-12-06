@@ -186,6 +186,7 @@
    "lo": 0.7411599827511859,
    "hi": 1,
    "medianMinutes": 2.3,
+   "totalMinutes": 26,
    "minutesPerSolved": 2.3,
    "medianToolCalls": 18,
    "peakGb": null
@@ -285,6 +286,7 @@
    "lo": 0.5230138624217553,
    "hi": 0.9486333993289995,
    "medianMinutes": 2.8,
+   "totalMinutes": 32,
    "minutesPerSolved": 3.6,
    "medianToolCalls": 37,
    "peakGb": null
@@ -384,6 +386,7 @@
    "lo": 0.09745880573921467,
    "hi": 0.5656502930102463,
    "medianMinutes": 30.0,
+   "totalMinutes": 382,
    "minutesPerSolved": 127.5,
    "medianToolCalls": 72,
    "peakGb": 24.89
@@ -483,6 +486,7 @@
    "lo": 0.05136660067100063,
    "hi": 0.4769861375782448,
    "medianMinutes": 8.0,
+   "totalMinutes": 135,
    "minutesPerSolved": 67.4,
    "medianToolCalls": 88,
    "peakGb": 23.0
@@ -582,6 +586,7 @@
    "lo": 0.05136660067100063,
    "hi": 0.4769861375782448,
    "medianMinutes": 20.3,
+   "totalMinutes": 198,
    "minutesPerSolved": 99.1,
    "medianToolCalls": 206,
    "peakGb": 23.0

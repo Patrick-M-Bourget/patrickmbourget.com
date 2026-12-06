@@ -5,6 +5,7 @@ import BenchBoard from '../components/BenchBoard.astro';
 import BenchMatrix from '../components/BenchMatrix.astro';
 import data from '../data/bench-2026.12.json';
 import wave2 from '../data/bench-2026.12-new.json';
+import quick from '../data/bench-2026.12-quick.json';
 
 type Entry = (typeof data.entries)[number];
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -41,7 +42,20 @@ const q4new = wave2.entries.find((e) => e.model === 'qwen4')!;
 const q36new = wave2.entries.find((e) => e.model === 'qwen36splash' && e.harness === 'OpenCode')!;
 const sonnetNew = wave2.entries.find((e) => e.model === 'sonnet')!;
 const haikuNew = wave2.entries.find((e) => e.model === 'haiku')!;
-const totalTickets = data.tasks.length + wave2.tasks.length;
+const totalTickets = data.tasks.length + wave2.tasks.length + quick.tasks.length;
+
+// ---- the ten-minute test: time to clear the whole quick set (horizontal bars) ----
+const qAll = quick.tasks.length;
+const qFull = quick.entries.filter((e) => e.attempts === qAll).sort((a, b) => a.totalMinutes - b.totalMinutes);
+const qGated = quick.entries.filter((e) => e.attempts < qAll);
+const qFast = qFull.filter((e) => e.kind === 'local')[0];
+const qOf = (m: string) => quick.entries.find((e) => e.model === m)!;
+const qOn = qOf('qwen4'), qCap = qOf('qwen4think2k'), qOff = qOf('qwen4nothink'), q36 = qOf('qwen36splash');
+const BW = 880, ROW = 46, BL = 250, BR = 150, BT = 8;
+const BMAX = Math.ceil(Math.max(...qFull.map((e) => e.totalMinutes)) / 20) * 20;
+const bx = (v: number) => BL + (v / BMAX) * (BW - BL - BR);
+const BH = BT + qFull.length * ROW + 52;
+const bTicks = Array.from({ length: BMAX / 20 + 1 }, (_, i) => i * 20);
 
 // what each model built for the Orchard ticket (clips from macbench harness/capture.py, seed 7, scripted play)
 const orchard = [
@@ -67,10 +81,66 @@ const projects = [
         <h1 class="t-display" style="font-size: clamp(64px, 10vw, 140px);">Local models</h1>
       </div>
       <div class="stack">
-        <p class="t-lede">Which open models are worth running as a coding agent on a 32 GB Mac, and how far behind the cloud they are. Each model gets the same tickets in the same projects, the same tools and the same {data.capMinutes}-minute limit, and is graded by tests it never sees.</p>
+        <p class="t-lede">Which open models are worth running as a coding agent on a 32 GB Mac, and how far behind the cloud they are. Each model gets the same tickets in the same projects, the same tools and the same time limit, and is graded by tests it never sees. New models start on a ten-minute quick track, so they can be tested the day they come out.</p>
         <Tape style="transform: rotate(-1deg); align-self: flex-start;" rows={[['MACHINE', data.machine], ['TASKS', `${totalTickets} tickets in 3 projects`], ['UPDATED', '6 Dec 2026']]} />
       </div>
     </div>
+  </section>
+
+  <section class="wrap section stack" style="gap: 32px; padding-bottom: 24px;" aria-labelledby="quick">
+    <div class="section-head">
+      <h2 id="quick" class="t-h2">The ten-minute test</h2>
+      <span class="t-mono">{qAll} small tickets · 10 minutes each · tested 6 Dec</span>
+    </div>
+    <p class="t-lede" style="margin: 0; max-width: 820px;">Small, everyday jobs: a bug from a user's report, a sort option, a missing test, a refactor. The kind of thing you'd actually hand a local model and wait for. The fastest local models cleared all {qAll} in under half an hour, passing {qFast.passed}. A model that takes more than five minutes on a typical ticket is dropped from the run: if you'd give up waiting, so does the bench.</p>
+    <figure class="chart">
+      <div class="chart-scroll"><svg viewBox={`0 0 ${BW} ${BH}`} role="img" aria-labelledby="race-desc">
+        <desc id="race-desc">Bar chart of total minutes each model took to work through all {qAll} quick tickets, with tickets passed. The grid below has every result.</desc>
+        {bTicks.map((t) => (
+          <g>
+            <line x1={bx(t)} x2={bx(t)} y1={BT} y2={BT + qFull.length * ROW} class="grid" />
+            <text x={bx(t)} y={BT + qFull.length * ROW + 20} text-anchor="middle" class="tick">{t}</text>
+          </g>
+        ))}
+        <text x={BW - BR} y={BH - 2} text-anchor="end" class="axis-label">minutes for all {qAll} tickets</text>
+        {qFull.map((e, i) => {
+          const cy = BT + i * ROW + ROW / 2;
+          const tip = `${e.name} · ${e.harness}: passed ${e.passed}/${e.attempts}, ${e.totalMinutes} min in all, ${e.medianMinutes} min on a typical ticket`;
+          return (
+            <g class="pt" tabindex="0" data-tip={tip} aria-label={tip}>
+              <rect x={0} y={cy - ROW / 2} width={BW} height={ROW} class="hit" />
+              <text x={BL - 14} y={cy - 2} text-anchor="end" class="lbl">{e.name}</text>
+              <text x={BL - 14} y={cy + 14} text-anchor="end" class="tick">{e.kind === 'cloud' ? 'cloud' : 'on the Mac'} · {e.harness}</text>
+              <rect x={bx(0)} y={cy - 9} width={Math.max(bx(e.totalMinutes) - bx(0), 4)} height="18" rx="4" style={`fill: ${colour(e as any)};`} class="mark" />
+              <text x={bx(e.totalMinutes) + 10} y={cy + 5} class="lbl">{e.totalMinutes} min <tspan class="lbl-sub">· {e.passed}/{e.attempts} passed</tspan></text>
+            </g>
+          );
+        })}
+      </svg></div>
+      <div class="tip" role="status" hidden></div>
+      <figcaption class="t-mono">Total time is every ticket's minutes added up, passes and misses alike. Local models ran in OpenCode, one at a time on the same Mac.{qGated.length > 0 && ` Not shown: ${qGated.map((e) => e.name).join(', ')}, stopped by the speed rule after ${qGated[0].attempts} tickets.`}</figcaption>
+    </figure>
+    <div class="stats">
+      <div class="stat">
+        <span class="t-mono">THINKING OFF ISN'T FASTER</span>
+        <span class="num">{qOff.medianMinutes}<small> min</small></span>
+        <span class="t-h4">Qwen4 with its reasoning switched off</span>
+        <p class="body">You'd expect a model that skips thinking to answer sooner. On the five tickets it reached, it took 23 minutes and 117 tool calls, against 20 minutes and 93 calls with thinking on, so it was stopped by the speed rule. It passed all five, though: not worse, just not quicker.</p>
+      </div>
+      <div class="stat">
+        <span class="t-mono">CAPPED THINKING</span>
+        <span class="num">{qCap.passed}<small>/{qCap.attempts}</small></span>
+        <span class="t-h4">Same score, {qOn.totalMinutes - qCap.totalMinutes} minutes sooner</span>
+        <p class="body">With thinking capped at 2,048 tokens per reply, Qwen4 scored exactly what it did uncapped and finished the set in {qCap.totalMinutes} minutes instead of {qOn.totalMinutes}. Still about three times slower than Qwen3.6, which matched its score in {q36.totalMinutes}.</p>
+      </div>
+      <div class="stat">
+        <span class="t-mono">THE CHICKEN BROTH TICKET</span>
+        <span class="num">0<small>/{quick.entries.filter((e) => e.kind === 'local' && e.attempts === qAll).length}</small></span>
+        <span class="t-h4">Local models that fixed the cause</span>
+        <p class="body">A shopper reports beef stock landing with the meat and coconut milk with the dairy. Every local model patched the items in the report. The hidden test also checks chicken broth, which the report never mentions. Only the cloud model fixed the rule order that caused all of it.</p>
+      </div>
+    </div>
+    <BenchMatrix data={{ ...quick, entries: qFull }} />
   </section>
 
   <section class="wrap section stack" style="gap: 32px; padding-bottom: 24px;" aria-labelledby="qwen4">
@@ -99,7 +169,7 @@ const projects = [
         <p class="body">Its 11 GB n-gram lookup table is memory-mapped from the SSD instead of loaded up front, so the 35 GB download peaks at about 25 GB in use. The Mac still had 6% of memory free at worst. llama.cpp b13023, 4-bit, 80k context.</p>
       </div>
     </div>
-    <p class="t-mono" style="margin: 0;">Hermes Agent results for Qwen4 land later today. When a draft model for speculative decoding ships, it gets re-run.</p>
+    <p class="t-mono" style="margin: 0;">In Hermes Agent, which sets no reply limit, Qwen4 once thought for 23,000 tokens before acting and ran out of time on its first five tickets, so that pairing was stopped. When a draft model for speculative decoding ships, Qwen4 gets re-run.</p>
   </section>
 
   <section class="wrap section stack" style="gap: 40px; padding-bottom: 48px;" aria-labelledby="takeaways">
@@ -264,7 +334,7 @@ const projects = [
       <p class="body" style="margin: 0;"><strong>Small numbers.</strong> {totalTickets} tickets, one or two runs each. A one-ticket gap is within the noise; the intervals say so.</p>
       <p class="body" style="margin: 0;"><strong>Written with Claude's help.</strong> The projects and tickets were drafted with Claude, which may favour Claude models. Both cloud references are Claude models, so treat their lead with that in mind.</p>
       <p class="body" style="margin: 0;"><strong>Harness and model together.</strong> A score belongs to a model in a harness. In this set the harness mattered less than the model: each model scored within one ticket of itself across Hermes Agent and OpenCode.</p>
-      <p class="body" style="margin: 0;"><strong>Coming next.</strong> A quick track of ten-minute tickets, the kind of job you'd actually hand a local model and wait for, so a new model can be tested the evening it comes out. Also: what each model built, side by side, and a blind "would I ship this?" score kept apart from the test score.</p>
+      <p class="body" style="margin: 0;"><strong>Coming next.</strong> Every new open model that fits in 32 GB goes through the ten-minute test the day it lands; the fast ones go on to the long tickets. Also: a blind "would I ship this?" score kept apart from the test score.</p>
     </div>
   </section>
 </Base>
@@ -321,9 +391,9 @@ const projects = [
 </style>
 
 <script>
-  const fig = document.querySelector<HTMLElement>('.chart');
-  const tip = fig?.querySelector<HTMLElement>('.tip');
-  if (fig && tip) {
+  document.querySelectorAll<HTMLElement>('.chart').forEach((fig) => {
+  const tip = fig.querySelector<HTMLElement>('.tip');
+  if (tip) {
     const show = (pt: Element) => {
       const r = pt.querySelector('.mark')!.getBoundingClientRect();
       const f = fig.getBoundingClientRect();
@@ -339,4 +409,5 @@ const projects = [
       pt.addEventListener('blur', () => (tip.hidden = true));
     });
   }
+  });
 </script>
