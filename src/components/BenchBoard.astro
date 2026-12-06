@@ -1,0 +1,44 @@
+---
+// Leaderboard table for one bench export (see src/data/bench-*.json).
+interface Props { entries: any[]; highlight?: string }
+const { entries, highlight } = Astro.props;
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+const colour = (e: any) => (e.kind === 'cloud' ? 'var(--cloud)' : 'var(--accent)');
+---
+<div class="scroll">
+  <table class="board">
+    <thead>
+      <tr><th>Model</th><th>Harness</th><th class="n">Passed</th><th class="n">95% interval</th><th class="n">Median min</th><th class="n">Min per solve</th><th class="n">Tool calls</th><th class="n">Server memory</th></tr>
+    </thead>
+    <tbody>
+      {entries.map((e) => (
+        <tr class:list={[{ hl: highlight && e.model === highlight }]}>
+          <td class="model"><span class="nm"><span class="dot" style={`background: ${colour(e)};`}></span><strong>{e.name}</strong>{highlight && e.model === highlight && <span class="new t-mono">NEW</span>}</span><br /><span class="t-mono sub">{e.kind === 'cloud' ? 'cloud' : `${e.params} · ${e.config}`}</span></td>
+          <td class="nowrap">{e.harness}{e.runs > 1 && <span class="t-mono"><br />{e.runs} runs</span>}</td>
+          <td class="n"><strong>{e.passed}/{e.attempts}</strong></td>
+          <td class="n">{pct(e.lo)}–{pct(e.hi)}</td>
+          <td class="n">{e.medianMinutes}</td>
+          <td class="n">{e.minutesPerSolved}</td>
+          <td class="n">{e.medianToolCalls}</td>
+          <td class="n">{e.peakGb ? `${e.peakGb.toFixed(1)} GB` : '–'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .scroll { overflow-x: auto; max-width: 100%; min-width: 0; position: relative; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th { text-align: left; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ink-muted); text-transform: uppercase; padding: 10px 12px; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+  td { padding: 12px; border-bottom: 1px solid var(--accent-rule); vertical-align: top; }
+  .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .nowrap { white-space: nowrap; }
+  .model { min-width: 240px; }
+  .nm { white-space: nowrap; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; vertical-align: 0.05em; }
+  .sub { display: inline-block; padding-left: 20px; }
+  .t-mono { font-size: 12px; }
+  .new { margin-left: 10px; padding: 2px 6px; background: var(--tape); color: var(--tape-ink); font-size: 11px; vertical-align: 0.1em; }
+  tr.hl td { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+</style>

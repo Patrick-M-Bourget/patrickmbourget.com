@@ -1,0 +1,55 @@
+---
+// Ticket-by-ticket result grid for one bench export (see src/data/bench-*.json).
+interface Props { data: { tasks: any[]; entries: any[]; capMinutes: number } }
+const { data } = Astro.props;
+type Run = { pass: boolean; capped: boolean; minutes: number; milestones?: string };
+const runsOf = (e: any, id: string): Run[] => (e.results as Record<string, Run[]>)[id] ?? [];
+const cell = (r: Run, cap: number) => {
+  const ms = r.milestones ? `, ${r.milestones} milestones` : '';
+  return r.pass ? { sym: '✓', cls: 'ok', txt: `passed in ${r.minutes} min${ms}` }
+    : r.capped ? { sym: '⏱', cls: 'cap', txt: `ran out of time (${cap} min)${ms}` }
+    : { sym: '✕', cls: 'no', txt: `failed after ${r.minutes} min${ms}` };
+};
+---
+<div class="scroll">
+  <table class="matrix">
+    <thead>
+      <tr>
+        <th>Ticket</th>
+        {data.entries.map((e) => <th class="m"><span>{e.name}</span><span class="t-mono">{e.harness}</span></th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {data.tasks.map((t) => (
+        <tr>
+          <td><span class="t-mono">{t.project} · {t.track} · {t.cap_min ?? data.capMinutes} min</span><br />{t.title}</td>
+          {data.entries.map((e) => (
+            <td class="m">{runsOf(e, t.id).map((r) => {
+              const c = cell(r, t.cap_min ?? data.capMinutes);
+              return <span class="run" title={c.txt}><span class={`r ${c.cls}`} aria-hidden="true">{c.sym}</span>{r.milestones && <span class="ms t-mono" aria-hidden="true">{r.milestones}</span>}<span class="sr-only">{c.txt}</span></span>;
+            })}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .scroll { overflow-x: auto; max-width: 100%; min-width: 0; position: relative; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th { text-align: left; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ink-muted); text-transform: uppercase; padding: 10px 12px; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+  td { padding: 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td:first-child { min-width: 260px; }
+  .t-mono { font-size: 11px; }
+  th.m { text-align: center; min-width: 92px; text-transform: none; font-family: var(--font-text); font-size: 13px; color: var(--ink); font-weight: 600; }
+  th.m span { display: block; }
+  th.m .t-mono { font-weight: 400; }
+  td.m { text-align: center; white-space: nowrap; vertical-align: middle; }
+  .run { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+  .r { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; font-weight: 700; margin: 0 2px; border-radius: 2px; }
+  .r.ok { background: var(--accent); color: #FFFFFF; }
+  .r.no { background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); }
+  .r.cap { background: var(--tape); color: var(--tape-ink); }
+  .ms { color: var(--ink-muted); font-size: 10px; }
+</style>

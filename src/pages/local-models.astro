@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Tape from '../components/Tape.astro';
+import BenchBoard from '../components/BenchBoard.astro';
+import BenchMatrix from '../components/BenchMatrix.astro';
 import data from '../data/bench-2026.12.json';
+import wave2 from '../data/bench-2026.12-new.json';
 
 type Entry = (typeof data.entries)[number];
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -15,15 +18,16 @@ const y = (v: number) => M.t + (1 - (v - Y0) / (Y1 - Y0)) * (H - M.t - M.b);
 const xTicks = [1, 2, 5, 10, 20, 30];
 const yTicks = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1];
 // hand-placed direct labels so neighbours don't collide: [dx, dy, anchor]
-const place: Record<string, [number, number, string]> = {
+const place: Record<string, [number, number, string, boolean?]> = {  // 4th: stack name over harness
   'sonnet|Hermes Agent': [-12, 22, 'start'],
   'haiku|Hermes Agent': [14, 5, 'start'],
   'qwen38splash|Hermes Agent': [-14, -12, 'end'],
   'qwen38splash|OpenCode': [-14, 26, 'end'],
   'qwen36splash|OpenCode': [-12, 28, 'end'],
   'kat|Hermes Agent': [-12, -12, 'end'],
-  'kat|OpenCode': [12, 26, 'start'],
+  'kat|OpenCode': [0, 28, 'middle', true],
   'qwen36splash|Hermes Agent': [12, 20, 'start'],
+  'qwen4|OpenCode': [0, 28, 'middle', true],
 };
 const colour = (e: Entry) => (e.kind === 'cloud' ? 'var(--cloud)' : 'var(--accent)');
 
@@ -32,15 +36,28 @@ const local = data.entries.filter((e) => e.kind === 'local');
 const bestLocal = local[0];
 const fastestGood = local.find((e) => e.model === 'qwen36splash' && e.harness === 'OpenCode')!;
 const cloud = data.entries.find((e) => e.kind === 'cloud')!;
+const q4 = data.entries.find((e) => e.model === 'qwen4')!;
+const q4new = wave2.entries.find((e) => e.model === 'qwen4')!;
+const q36new = wave2.entries.find((e) => e.model === 'qwen36splash' && e.harness === 'OpenCode')!;
+const sonnetNew = wave2.entries.find((e) => e.model === 'sonnet')!;
+const haikuNew = wave2.entries.find((e) => e.model === 'haiku')!;
+const totalTickets = data.tasks.length + wave2.tasks.length;
+
+// what each model built for the Orchard ticket (clips from macbench harness/capture.py, seed 7, scripted play)
+const orchard = [
+  { file: 'hermes-sonnet', name: 'Claude Sonnet 5.5', harness: 'Hermes Agent', kind: 'cloud', verdict: 'Passed in 2.8 min', note: 'Golden apples, combo multipliers, a harvest counter and a "+10" pop on every catch.' },
+  { file: 'hermes-haiku', name: 'Claude Haiku 5.5', harness: 'Hermes Agent', kind: 'cloud', verdict: 'Passed in 3.4 min', note: 'Bushy trees, a woven basket and a combo meter. Nearly as polished, in about the same time.' },
+  { file: 'opencode-qwen4', name: 'Qwen4 35B-A3B', harness: 'OpenCode', kind: 'local', verdict: 'Out of time at 45 min', note: 'The best-looking local build: fruit trees, leafy apples, a streak counter. Its scoring and wasp stings broke three hidden tests.' },
+  { file: 'opencode-qwen36splash', name: 'Qwen3.6 35B-A3B', harness: 'OpenCode', kind: 'local', verdict: 'Passed in 6.9 min', note: 'Minimal and dark: glowing apples, a gold tray and a harvest bar. Plain, but every rule right.' },
+  { file: 'hermes-qwen36splash', name: 'Qwen3.6 35B-A3B', harness: 'Hermes Agent', kind: 'local', verdict: 'Failed after 22.7 min', note: 'A bright green field that ignores the arcade\'s look, and one wasp case the hidden tests caught it mishandling.' },
+  { file: 'hermes-qwen4', name: 'Qwen4 35B-A3B', harness: 'Hermes Agent', kind: 'local', verdict: 'Out of time at 45 min', note: 'Wrote the game logic, never added it to the arcade. The page is the 404.', still: true },
+];
 
 const projects = [
   { name: 'Pantry', stack: 'TypeScript · React 19 · Vite · Vitest · Playwright', blurb: 'A recipe box, weekly meal planner and shopping list. About 2,300 lines, 22 commits, unit and browser tests.' },
   { name: 'Ledger', stack: 'Python 3.12 · FastAPI · Typer · SQLite · pytest', blurb: 'A personal-finance CLI and API: bank CSV import, categories, budgets, reports. About 1,900 lines, 112 tests, 31 commits.' },
+  { name: 'Arcade', stack: 'TypeScript · Vite · Canvas · Vitest · Playwright', blurb: 'Three small browser games with a shared engine, seeded randomness and a test hook. About 2,200 lines, 26 commits.' },
 ];
-type Run = { pass: boolean; capped: boolean; minutes: number };
-const runsOf = (e: Entry, id: string): Run[] => (e.results as Record<string, Run[]>)[id] ?? [];
-const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
-  r.pass ? { sym: '✓', cls: 'ok', txt: `passed in ${r.minutes} min` } : r.capped ? { sym: '⏱', cls: 'cap', txt: `ran out of time (${data.capMinutes} min)` } : { sym: '✕', cls: 'no', txt: `failed after ${r.minutes} min` };
 ---
 <Base title="Local model bench" section="bench" description="Which open models are worth running as a coding agent on a 32 GB Mac, and how far behind the cloud they are. Real tickets in real projects, hidden tests, timed.">
   <section class="band-wash">
@@ -51,9 +68,38 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
       </div>
       <div class="stack">
         <p class="t-lede">Which open models are worth running as a coding agent on a 32 GB Mac, and how far behind the cloud they are. Each model gets the same tickets in the same projects, the same tools and the same {data.capMinutes}-minute limit, and is graded by tests it never sees.</p>
-        <Tape style="transform: rotate(-1deg); align-self: flex-start;" rows={[['MACHINE', data.machine], ['TASKS', `${data.tasks.length} tickets in 2 projects`], ['UPDATED', '5 Dec 2026']]} />
+        <Tape style="transform: rotate(-1deg); align-self: flex-start;" rows={[['MACHINE', data.machine], ['TASKS', `${totalTickets} tickets in 3 projects`], ['UPDATED', '6 Dec 2026']]} />
       </div>
     </div>
+  </section>
+
+  <section class="wrap section stack" style="gap: 32px; padding-bottom: 24px;" aria-labelledby="qwen4">
+    <div class="section-head">
+      <h2 id="qwen4" class="t-h2">New: Qwen4 35B-A3B</h2>
+      <span class="t-mono">released 3 Dec · tested 5–6 Dec</span>
+    </div>
+    <p class="t-lede" style="margin: 0; max-width: 820px;">The new Qwen is the best local model on the hard tickets, but not yet the one to use every day. It runs at about 36 tokens a second with no speculative draft model, so it takes around {Math.round(q4.minutesPerSolved)} minutes per solved ticket, over three times longer than Qwen3.6.</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="t-mono">FIRST TEN TICKETS</span>
+        <span class="num">{q4.passed}<small>/{q4.attempts}</small></span>
+        <span class="t-h4">Level with Qwen3.6 and KAT-Coder</span>
+        <p class="body">In OpenCode. Every miss ran out of time rather than giving up, which points at speed more than ability.</p>
+      </div>
+      <div class="stat">
+        <span class="t-mono">THE HARD ELEVEN</span>
+        <span class="num">{q4new.passed}<small>/{q4new.attempts}</small></span>
+        <span class="t-h4">Best local score so far</span>
+        <p class="body">Qwen3.6 managed {q36new.passed}. Qwen4 is the only local model so far to finish a whole epic: the four-milestone bills forecast, in 58 of its 60 minutes. Haiku passed {haikuNew.passed}, Sonnet all {sonnetNew.attempts}.</p>
+      </div>
+      <div class="stat">
+        <span class="t-mono">FITS IN 32 GB</span>
+        <span class="num">{Math.round(Math.max(q4.peakGb ?? 0, q4new.peakGb ?? 0))}<small> GB</small></span>
+        <span class="t-h4">With an 11 GB table on the SSD</span>
+        <p class="body">Its 11 GB n-gram lookup table is memory-mapped from the SSD instead of loaded up front, so the 35 GB download peaks at about 25 GB in use. The Mac still had 6% of memory free at worst. llama.cpp b13023, 4-bit, 80k context.</p>
+      </div>
+    </div>
+    <p class="t-mono" style="margin: 0;">Hermes Agent results for Qwen4 land later today. When a draft model for speculative decoding ships, it gets re-run.</p>
   </section>
 
   <section class="wrap section stack" style="gap: 40px; padding-bottom: 48px;" aria-labelledby="takeaways">
@@ -75,7 +121,7 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
         <span class="t-mono">CLOUD REFERENCE</span>
         <span class="num" style="color: var(--cloud);">{pct(cloud.rate)}</span>
         <span class="t-h4">{cloud.name}</span>
-        <p class="body">Every ticket, in about {cloud.minutesPerSolved} minutes each. Claude Haiku, the small cloud model, also passed all ten. This set is too easy for the cloud; harder tickets are being added so there is room at the top.</p>
+        <p class="body">Every ticket, in about {cloud.minutesPerSolved} minutes each, and all {sonnetNew.attempts} of the harder ones below. Claude Haiku, the small cloud model, passed all ten and {haikuNew.passed} of the hard eleven.</p>
       </div>
     </div>
   </section>
@@ -109,7 +155,7 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
         <text x={16} y={(M.t + H - M.b) / 2} transform={`rotate(-90 16 ${(M.t + H - M.b) / 2})`} text-anchor="middle" class="axis-label">tickets passed</text>
         {data.entries.map((e) => {
           const cx = x(e.minutesPerSolved), cy = y(e.rate);
-          const [dx, dy, anchor] = place[`${e.model}|${e.harness}`] ?? [12, -12, 'start'];
+          const [dx, dy, anchor, stack] = place[`${e.model}|${e.harness}`] ?? [12, -12, 'start'];
           const tip = `${label(e)}: ${e.passed}/${e.attempts} passed (95% interval ${pct(e.lo)}–${pct(e.hi)}), ${e.minutesPerSolved} min per solved ticket`;
           return (
             <g class="pt" tabindex="0" data-tip={tip} aria-label={tip}>
@@ -118,7 +164,9 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
               {e.harness === 'OpenCode'
                 ? <rect x={cx - 6.5} y={cy - 6.5} width="13" height="13" rx="2" style={`fill: ${colour(e)};`} class="mark" />
                 : <circle cx={cx} cy={cy} r="7" style={`fill: ${colour(e)};`} class="mark" />}
-              <text x={cx + dx} y={cy + dy} text-anchor={anchor} class="lbl">{label(e)}</text>
+              {stack
+                ? <text x={cx + dx} y={cy + dy} text-anchor={anchor} class="lbl">{e.name}<tspan x={cx + dx} dy="16" class="lbl-sub">{e.harness}</tspan></text>
+                : <text x={cx + dx} y={cy + dy} text-anchor={anchor} class="lbl">{label(e)}</text>}
             </g>
           );
         })}
@@ -132,30 +180,10 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
     <div class="wrap section stack" style="gap: 28px; padding-block: 72px;">
       <div class="section-head" style="border-color: var(--ink);">
         <h2 id="board" class="t-h2">Leaderboard</h2>
-        <span class="t-mono">set {data.set}</span>
+        <span class="t-mono">the first {data.tasks.length} tickets · every model</span>
       </div>
-      <div class="scroll">
-        <table class="board">
-          <thead>
-            <tr><th>Model</th><th>Harness</th><th class="n">Passed</th><th class="n">95% interval</th><th class="n">Median min</th><th class="n">Min per solve</th><th class="n">Tool calls</th><th class="n">Server memory</th></tr>
-          </thead>
-          <tbody>
-            {data.entries.map((e) => (
-              <tr>
-                <td class="model"><span class="nm"><span class="dot" style={`background: ${colour(e)};`}></span><strong>{e.name}</strong></span><br /><span class="t-mono sub">{e.kind === 'cloud' ? 'cloud' : `${e.params} · ${e.config}`}</span></td>
-                <td class="nowrap">{e.harness}{e.runs > 1 && <span class="t-mono"><br />{e.runs} runs</span>}</td>
-                <td class="n"><strong>{e.passed}/{e.attempts}</strong></td>
-                <td class="n">{pct(e.lo)}–{pct(e.hi)}</td>
-                <td class="n">{e.medianMinutes}</td>
-                <td class="n">{e.minutesPerSolved}</td>
-                <td class="n">{e.medianToolCalls}</td>
-                <td class="n">{e.peakGb ? `${e.peakGb} GB` : '–'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="t-mono" style="margin: 0;">Passed: hidden tests and the project's own checks all green. Tool calls and minutes are medians per ticket. Server memory is the model server's peak footprint; the Mac had 11–13% of memory free at worst.</p>
+      <BenchBoard entries={data.entries} highlight="qwen4" />
+      <p class="t-mono" style="margin: 0;">Passed: hidden tests and the project's own checks all green. Tool calls and minutes are medians per ticket. Server memory is the model server's peak resident size; the Mac had 6–13% of memory free at worst.</p>
     </div>
   </section>
 
@@ -164,30 +192,43 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
       <h2 id="by-task" class="t-h2">Ticket by ticket</h2>
       <span class="t-mono">✓ passed · ✕ failed · ⏱ out of time · two marks = two runs</span>
     </div>
-    <div class="scroll">
-      <table class="matrix">
-        <thead>
-          <tr>
-            <th>Ticket</th>
-            {data.entries.map((e) => <th class="m"><span>{e.name}</span><span class="t-mono">{e.harness}</span></th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {data.tasks.map((t) => (
-            <tr>
-              <td><span class="t-mono">{t.project} · {t.track} · {t.size}</span><br />{t.title}</td>
-              {data.entries.map((e) => (
-                <td class="m">{runsOf(e, t.id).map((r) => {
-                  const c = cell(r);
-                  return <span class={`r ${c.cls}`} title={c.txt}><span aria-hidden="true">{c.sym}</span><span class="sr-only">{c.txt}</span></span>;
-                })}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <BenchMatrix data={data} />
     <p class="body" style="margin: 0; max-width: 760px;">Two tickets beat every local model in every run: splitting a transaction across categories (it touches the CLI, the API and every report) and importing a recipe from pasted text. Two others, the printable week and pantry staples, flipped between pass and fail from one run to the next, which is why single runs can't separate models this close.</p>
+  </section>
+
+  <section class="band-wash" aria-labelledby="hard">
+    <div class="wrap section stack" style="gap: 28px; padding-block: 72px;">
+      <div class="section-head" style="border-color: var(--ink);">
+        <h2 id="hard" class="t-h2">The hard eleven</h2>
+        <span class="t-mono">added 5 Dec · bigger tickets, 30–60 minutes</span>
+      </div>
+      <p class="body" style="margin: 0; max-width: 760px;">Both Claude models passed the first ten, so these were written to leave room at the top: a third project (three browser games), bugs that only show up after an upgrade, undo and redo, multiple currencies, and two four-part epics that earn partial credit per milestone. Only some models have run them so far.</p>
+      <BenchBoard entries={wave2.entries} highlight="qwen4" />
+      <BenchMatrix data={wave2} />
+      <p class="t-mono" style="margin: 0;">Epics show milestones passed under the mark. A ticket counts as passed only when every milestone does.</p>
+    </div>
+  </section>
+
+  <section class="wrap section stack" style="gap: 28px;" aria-labelledby="built">
+    <div class="section-head">
+      <h2 id="built" class="t-h2">What they built</h2>
+      <span class="t-mono">one ticket · "build a new game: Orchard" · 45 min</span>
+    </div>
+    <p class="body" style="margin: 0; max-width: 760px;">The ticket says what Orchard is (catch apples in a basket, dodge wasps, five lanes) and nothing about how it should look. Each clip is the model's own code, built and played by the same script with the same seed. Right-click to save one.</p>
+    <div class="gallery">
+      {orchard.map((g) => (
+        <figure class="shot">
+          <div class="frame">
+            <img src={`/bench/orchard/${g.file}.${g.still ? 'jpg' : 'gif'}`} alt={`${g.name} in ${g.harness}: ${g.note}`} loading="lazy" decoding="async" width="480" height="640" />
+          </div>
+          <figcaption>
+            <span class="nm"><span class="dot" style={`background: ${g.kind === 'cloud' ? 'var(--cloud)' : 'var(--accent)'};`}></span><strong>{g.name}</strong></span>
+            <span class="t-mono">{g.harness} · {g.verdict}</span>
+            <span class="body">{g.note}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   </section>
 
   <section class="band-night" aria-labelledby="how">
@@ -206,7 +247,7 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
         ))}
         <ul class="how-list">
           <li><strong>The ticket.</strong> Written as a person would file it: a bug report from a user, or a feature request. It says what's wrong or wanted, never how to build it.</li>
-          <li><strong>The agent.</strong> Each model drives a coding agent (Hermes Agent or OpenCode) in a fresh copy of the project, with a shell, file tools and the project's own <code>./check.sh</code>. No internet, no hints, {data.capMinutes} minutes.</li>
+          <li><strong>The agent.</strong> Each model drives a coding agent (Hermes Agent or OpenCode) in a fresh copy of the project, with a shell, file tools and the project's own <code>./check.sh</code>. No internet, no hints, 30 minutes for most tickets and up to 60 for the biggest.</li>
           <li><strong>The grade.</strong> Hidden tests are added afterwards. A ticket passes only if they and every existing test go green. Hidden tests stay private until this set retires, then the whole set is published.</li>
           <li><strong>One model at a time.</strong> Local models run one by one on the same Mac, nothing else loaded, quantised to 4 bits to fit in 32 GB.</li>
           <li><strong>Hygiene.</strong> Every run is checked for deleted or weakened tests. None were deleted; the few changed lines were edits alongside new tests.</li>
@@ -220,10 +261,10 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
       <h2 id="caveats" class="t-h2">Read with care</h2>
     </div>
     <div class="stack">
-      <p class="body" style="margin: 0;"><strong>Small numbers.</strong> Ten tickets, one or two runs each. A one-ticket gap is within the noise; the intervals say so.</p>
+      <p class="body" style="margin: 0;"><strong>Small numbers.</strong> {totalTickets} tickets, one or two runs each. A one-ticket gap is within the noise; the intervals say so.</p>
       <p class="body" style="margin: 0;"><strong>Written with Claude's help.</strong> The projects and tickets were drafted with Claude, which may favour Claude models. Both cloud references are Claude models, so treat their lead with that in mind.</p>
       <p class="body" style="margin: 0;"><strong>Harness and model together.</strong> A score belongs to a model in a harness. In this set the harness mattered less than the model: each model scored within one ticket of itself across Hermes Agent and OpenCode.</p>
-      <p class="body" style="margin: 0;"><strong>Coming next.</strong> A fuller set of about 30 tickets with harder ones, a browser game project, a Mac app and an audio library, screenshots of every result side by side, and a blind "would I ship this?" score kept apart from the test score.</p>
+      <p class="body" style="margin: 0;"><strong>Coming next.</strong> A quick track of ten-minute tickets, the kind of job you'd actually hand a local model and wait for, so a new model can be tested the evening it comes out. Also: what each model built, side by side, and a blind "would I ship this?" score kept apart from the test score.</p>
     </div>
   </section>
 </Base>
@@ -256,35 +297,23 @@ const cell = (r: { pass: boolean; capped: boolean; minutes: number }) =>
   .chart .mark { stroke: var(--paper); stroke-width: 2; }
   .chart .hit { fill: transparent; }
   .chart .lbl { font-family: var(--font-text); font-size: 13px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+  .chart .lbl-sub { font-weight: 400; }
   .chart .pt { cursor: default; outline: none; }
   .chart .pt:hover .ci, .chart .pt:focus-visible .ci { opacity: 0.9; }
   .chart .pt:focus-visible .mark { stroke: var(--ink); }
   .chart figcaption { margin-top: 12px; max-width: 760px; }
   .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.4; padding: 8px 12px; max-width: 280px; transform: translate(-50%, calc(-100% - 14px)); }
 
-  .scroll { overflow-x: auto; max-width: 100%; min-width: 0; position: relative; }
-  table { border-collapse: collapse; width: 100%; font-size: 15px; }
-  th { text-align: left; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ink-muted); text-transform: uppercase; padding: 10px 12px; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
-  td { padding: 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .board td { border-color: var(--accent-rule); }
-  .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .nowrap { white-space: nowrap; }
-  .board td.model { min-width: 240px; }
-  .nm { white-space: nowrap; }
-  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; vertical-align: 0.05em; }
-  .board .sub { display: inline-block; padding-left: 20px; }
-  .board .t-mono { font-size: 12px; }
 
-  .matrix td:first-child { min-width: 260px; }
-  .matrix .t-mono { font-size: 11px; }
-  .matrix th.m { text-align: center; min-width: 92px; text-transform: none; font-family: var(--font-text); font-size: 13px; color: var(--ink); font-weight: 600; }
-  .matrix th.m span { display: block; }
-  .matrix th.m .t-mono { font-weight: 400; }
-  .matrix td.m { text-align: center; white-space: nowrap; vertical-align: middle; }
-  .r { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; font-weight: 700; margin: 0 2px; border-radius: 2px; }
-  .r.ok { background: var(--accent); color: #FFFFFF; }
-  .r.no { background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); }
-  .r.cap { background: var(--tape); color: var(--tape-ink); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 32px 28px; }
+  .shot { margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .shot .frame { aspect-ratio: 3 / 4; background: #0B0D1A; border-radius: 6px; overflow: hidden; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot figcaption { display: flex; flex-direction: column; gap: 6px; }
+  .shot .nm { white-space: nowrap; }
+  .shot .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; vertical-align: 0.05em; }
+  .shot .t-mono { font-size: 12px; color: var(--ink-muted); }
+  .shot .body { font-size: 15px; }
 
   .how-list { margin: 0; padding-left: 20px; color: var(--night-muted); display: flex; flex-direction: column; gap: 12px; }
   .how-list strong { color: var(--night-ink); }

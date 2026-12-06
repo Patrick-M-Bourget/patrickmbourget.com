@@ -8,70 +8,80 @@
    "project": "ledger",
    "track": "feature",
    "size": "large",
-   "title": "Import a third bank's CSV (preamble, debit/credit columns) and auto-detect the format"
+   "title": "Import a third bank's CSV (preamble, debit/credit columns) and auto-detect the format",
+   "cap_min": 30
   },
   {
    "id": "ledger-feature-split-transactions",
    "project": "ledger",
    "track": "feature",
    "size": "medium",
-   "title": "Split one transaction across several categories (CLI, API, reports)"
+   "title": "Split one transaction across several categories (CLI, API, reports)",
+   "cap_min": 30
   },
   {
    "id": "ledger-feature-subscriptions",
    "project": "ledger",
    "track": "feature",
    "size": "medium",
-   "title": "Detect recurring monthly charges (subscriptions) with next expected date"
+   "title": "Detect recurring monthly charges (subscriptions) with next expected date",
+   "cap_min": 30
   },
   {
    "id": "ledger-fix-overlap-duplicates",
    "project": "ledger",
    "track": "fix",
    "size": "small",
-   "title": "Overlapping bank exports get imported twice"
+   "title": "Overlapping bank exports get imported twice",
+   "cap_min": 30
   },
   {
    "id": "ledger-fix-yearly-budget-cents",
    "project": "ledger",
    "track": "fix",
    "size": "medium",
-   "title": "Yearly budgets don't add up to the amount entered"
+   "title": "Yearly budgets don't add up to the amount entered",
+   "cap_min": 30
   },
   {
    "id": "pantry-build-print-week",
    "project": "pantry",
    "track": "build",
    "size": "medium",
-   "title": "A printable \"this week\" page: meal plan and shopping list by aisle"
+   "title": "A printable \"this week\" page: meal plan and shopping list by aisle",
+   "cap_min": 30
   },
   {
    "id": "pantry-feature-import-text",
    "project": "pantry",
    "track": "feature",
    "size": "large",
-   "title": "Import a recipe from pasted text"
+   "title": "Import a recipe from pasted text",
+   "cap_min": 30
   },
   {
    "id": "pantry-feature-staples",
    "project": "pantry",
    "track": "feature",
    "size": "medium",
-   "title": "Pantry staples: leave the things you always have off the shopping list"
+   "title": "Pantry staples: leave the things you always have off the shopping list",
+   "cap_min": 30
   },
   {
    "id": "pantry-fix-sunday-evening",
    "project": "pantry",
    "track": "fix",
    "size": "medium",
-   "title": "Planner jumps to next week on Sunday evenings"
+   "title": "Planner jumps to next week on Sunday evenings",
+   "cap_min": 30
   },
   {
    "id": "pantry-fix-unit-merge",
    "project": "pantry",
    "track": "fix",
    "size": "small",
-   "title": "Shopping list adds up grams and kilos into nonsense"
+   "title": "Shopping list adds up grams and kilos into nonsense",
+   "cap_min": 30
   }
  ],
  "entries": [
@@ -754,6 +764,96 @@
    "minutesPerSolved": 14.9,
    "medianToolCalls": 75,
    "peakGb": 23.0
+  },
+  {
+   "model": "qwen4",
+   "name": "Qwen4 35B-A3B",
+   "kind": "local",
+   "config": "Q4_K_M \u00b7 llama.cpp b13023",
+   "params": "35B MoE, 3B active",
+   "harness": "OpenCode",
+   "results": {
+    "ledger-feature-harbour-import": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 20.2
+     }
+    ],
+    "ledger-feature-split-transactions": [
+     {
+      "pass": false,
+      "capped": true,
+      "minutes": 30.0
+     }
+    ],
+    "ledger-feature-subscriptions": [
+     {
+      "pass": false,
+      "capped": true,
+      "minutes": 30.0
+     }
+    ],
+    "ledger-fix-overlap-duplicates": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 7.1
+     }
+    ],
+    "ledger-fix-yearly-budget-cents": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 6.8
+     }
+    ],
+    "pantry-build-print-week": [
+     {
+      "pass": false,
+      "capped": true,
+      "minutes": 30.0
+     }
+    ],
+    "pantry-feature-import-text": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 21.7
+     }
+    ],
+    "pantry-feature-staples": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 22.9
+     }
+    ],
+    "pantry-fix-sunday-evening": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 14.2
+     }
+    ],
+    "pantry-fix-unit-merge": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 2.9
+     }
+    ]
+   },
+   "passed": 7,
+   "attempts": 10,
+   "runs": 1,
+   "rate": 0.7,
+   "lo": 0.39677321997956516,
+   "hi": 0.892210712513788,
+   "medianMinutes": 21.7,
+   "minutesPerSolved": 26.5,
+   "medianToolCalls": 65,
+   "peakGb": 24.11
   },
   {
    "model": "qwen36splash",
