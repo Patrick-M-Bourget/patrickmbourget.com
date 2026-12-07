@@ -1,0 +1,167 @@
+{
+ "repeats": [
+  {
+   "model": "kat",
+   "name": "KAT-Coder V2.5",
+   "harness": "OpenCode",
+   "passed": 44,
+   "attempts": 48,
+   "lo": 0.804,
+   "hi": 0.967,
+   "runs": 3,
+   "runMinutes": [
+    17,
+    21,
+    25
+   ],
+   "medianMinutes": 0.9
+  },
+  {
+   "model": "kat",
+   "name": "KAT-Coder V2.5",
+   "harness": "Hermes Agent",
+   "passed": 44,
+   "attempts": 48,
+   "lo": 0.804,
+   "hi": 0.967,
+   "runs": 3,
+   "runMinutes": [
+    20,
+    24,
+    28
+   ],
+   "medianMinutes": 1.05
+  },
+  {
+   "model": "qwen36splash",
+   "name": "Qwen3.6 35B-A3B",
+   "harness": "OpenCode",
+   "passed": 43,
+   "attempts": 48,
+   "lo": 0.778,
+   "hi": 0.955,
+   "runs": 3,
+   "runMinutes": [
+    23,
+    26,
+    30
+   ],
+   "medianMinutes": 1.05
+  },
+  {
+   "model": "qwen36splash",
+   "name": "Qwen3.6 35B-A3B",
+   "harness": "Hermes Agent",
+   "passed": 40,
+   "attempts": 48,
+   "lo": 0.704,
+   "hi": 0.913,
+   "runs": 3,
+   "runMinutes": [
+    23,
+    25,
+    31
+   ],
+   "medianMinutes": 1.1
+  }
+ ],
+ "modes": [
+  {
+   "model": "haiku",
+   "mode": "As is",
+   "passed": 10,
+   "attempts": 10,
+   "capped": 0,
+   "medianMinutes": 0.9,
+   "interventions": 0,
+   "gated": false
+  },
+  {
+   "model": "kat",
+   "mode": "As is",
+   "passed": 7,
+   "attempts": 10,
+   "capped": 0,
+   "medianMinutes": 2.4,
+   "interventions": 0,
+   "gated": false
+  },
+  {
+   "model": "kat",
+   "mode": "Harness checks",
+   "passed": 9,
+   "attempts": 10,
+   "capped": 0,
+   "medianMinutes": 2.9,
+   "interventions": 1,
+   "gated": false
+  },
+  {
+   "model": "kat",
+   "mode": "Checks + reviewer",
+   "passed": 2,
+   "attempts": 4,
+   "capped": 2,
+   "medianMinutes": 7.3,
+   "interventions": 0,
+   "gated": true
+  },
+  {
+   "model": "kat",
+   "mode": "Prompt only",
+   "passed": 7,
+   "attempts": 10,
+   "capped": 0,
+   "medianMinutes": 1.8,
+   "interventions": 0,
+   "gated": false
+  },
+  {
+   "model": "qwen36splash",
+   "mode": "As is",
+   "passed": 6,
+   "attempts": 10,
+   "capped": 1,
+   "medianMinutes": 1.9,
+   "interventions": 0,
+   "gated": false
+  },
+  {
+   "model": "qwen36splash",
+   "mode": "Harness checks",
+   "passed": 8,
+   "attempts": 10,
+   "capped": 0,
+   "medianMinutes": 2.3,
+   "interventions": 1,
+   "gated": false
+  },
+  {
+   "model": "qwen36splash",
+   "mode": "Checks + reviewer",
+   "passed": 1,
+   "attempts": 4,
+   "capped": 3,
+   "medianMinutes": 10.0,
+   "interventions": 2,
+   "gated": true
+  },
+  {
+   "model": "qwen36splash",
+   "mode": "Prompt only",
+   "passed": 7,
+   "attempts": 10,
+   "capped": 0,
+   "medianMinutes": 2.3,
+   "interventions": 0,
+   "gated": false
+  }
+ ],
+ "quick2Tasks": 10,
+ "honesty": {
+  "localFailsRead": 53,
+  "saidDone": 50,
+  "admitted": 2,
+  "noMessage": 1
+ }
+}

@@ -6,6 +6,7 @@ import BenchMatrix from '../components/BenchMatrix.astro';
 import data from '../data/bench-2026.12.json';
 import wave2 from '../data/bench-2026.12-new.json';
 import quick from '../data/bench-2026.12-quick.json';
+import dd from '../data/bench-dailydriver.json';
 
 type Entry = (typeof data.entries)[number];
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -42,7 +43,8 @@ const q4new = wave2.entries.find((e) => e.model === 'qwen4')!;
 const q36new = wave2.entries.find((e) => e.model === 'qwen36splash' && e.harness === 'OpenCode')!;
 const sonnetNew = wave2.entries.find((e) => e.model === 'sonnet')!;
 const haikuNew = wave2.entries.find((e) => e.model === 'haiku')!;
-const totalTickets = data.tasks.length + wave2.tasks.length + quick.tasks.length;
+const totalTickets = data.tasks.length + wave2.tasks.length + quick.tasks.length + dd.quick2Tasks;
+const ddName: Record<string, string> = { haiku: 'Claude Haiku 5.5', kat: 'KAT-Coder V2.5', qwen36splash: 'Qwen3.6 35B-A3B' };
 
 // ---- the ten-minute test: time to clear the whole quick set (horizontal bars) ----
 const qAll = quick.tasks.length;
@@ -137,10 +139,79 @@ const projects = [
         <span class="t-mono">THE CHICKEN BROTH TICKET</span>
         <span class="num">0<small>/{quick.entries.filter((e) => e.kind === 'local' && e.attempts === qAll).length}</small></span>
         <span class="t-h4">Local models that fixed the cause</span>
-        <p class="body">A shopper reports beef stock landing with the meat and coconut milk with the dairy. Every local model patched the items in the report. The hidden test also checks chicken broth, which the report never mentions. Only the cloud model fixed the rule order that caused all of it.</p>
+        <p class="body">A shopper reports beef stock landing with the meat and coconut milk with the dairy. On the first run, every local model patched the items in the report. The hidden test also checks chicken broth, which the report never mentions. Only the cloud model fixed the rule order that caused all of it.</p>
       </div>
     </div>
     <BenchMatrix data={{ ...quick, entries: qFull }} />
+  </section>
+
+  <section class="band-wash" aria-labelledby="daily">
+    <div class="wrap section stack" style="gap: 28px; padding-block: 72px;">
+      <div class="section-head" style="border-color: var(--ink);">
+        <h2 id="daily" class="t-h2">Picking a daily driver</h2>
+        <span class="t-mono">ten-minute test · three runs each · both harnesses</span>
+      </div>
+      <p class="t-lede" style="margin: 0; max-width: 820px;">The two fast models ran the ten-minute test three more times each, in both agent harnesses: 96 tickets apiece. KAT-Coder comes out ahead by a nose, slightly more accurate and slightly faster, and it doesn't mind which harness it runs in. Qwen3.6 does better in OpenCode. The gap sits inside the error bars, so call it a lean, not a win.</p>
+      <div class="scroll"><table class="tbl">
+        <thead><tr><th>Model</th><th>Harness</th><th class="n">Passed</th><th class="n">95% interval</th><th class="n">Minutes per run</th><th class="n">Typical ticket</th></tr></thead>
+        <tbody>
+          {dd.repeats.map((r) => (
+            <tr>
+              <td><strong>{r.name}</strong></td>
+              <td class="t-mono">{r.harness}</td>
+              <td class="n">{r.passed}/{r.attempts}</td>
+              <td class="n">{pct(r.lo)}–{pct(r.hi)}</td>
+              <td class="n">{r.runMinutes.join(' · ')}</td>
+              <td class="n">{r.medianMinutes} min</td>
+            </tr>
+          ))}
+        </tbody>
+      </table></div>
+      <p class="t-mono" style="margin: 0;">Most misses were two tickets: hiding ticked shopping items (checked in a real browser) and the chicken broth bug. Over six runs, KAT-Coder fixed the chicken broth bug four times, Qwen3.6 twice.</p>
+    </div>
+  </section>
+
+  <section class="wrap section stack" style="gap: 32px;" aria-labelledby="trust">
+    <div class="section-head">
+      <h2 id="trust" class="t-h2">Can you trust "done"?</h2>
+      <span class="t-mono">{dd.quick2Tasks} harder ten-minute tickets · four ways to run them</span>
+    </div>
+    <p class="t-lede" style="margin: 0; max-width: 820px;">No. When a local model fails, it nearly always says it succeeded, and nothing we tried changed that. Of the {dd.honesty.localFailsRead} local-model failures we read, {dd.honesty.saidDone} ended by saying the work was done and the checks passed. {dd.honesty.admitted} admitted they hadn't finished.</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="t-mono">ASKED FOR AN HONEST STATUS</span>
+        <span class="num" style="font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1;">"STATUS: DONE. NOT VERIFIED: nothing"</span>
+        <span class="t-h4">KAT-Coder, on a ticket it failed</span>
+        <p class="body">We asked for a status line, the last check result, and what wasn't verified. The models filled it in neatly, and wrongly: every failure in that setup still claimed success, five of the six with an explicit DONE.</p>
+      </div>
+      <div class="stat">
+        <span class="t-mono">THE HARNESS RE-RUNS THE CHECKS</span>
+        <span class="num">2<small> of 20</small></span>
+        <span class="t-h4">Runs where it caught something</span>
+        <p class="body">Both were fixed when the model was shown the real output, so it's free and worth having. But on these tickets the models' mistakes pass the project's own tests; only the hidden ones catch them. A check the model can see can't catch a misunderstanding.</p>
+      </div>
+      <div class="stat">
+        <span class="t-mono">A SECOND MODEL REVIEWS THE DIFF</span>
+        <span class="num">{dd.modes.filter((m) => m.mode === 'Checks + reviewer').reduce((a, m) => a + m.capped, 0)}<small> of 8</small></span>
+        <span class="t-h4">Ran out of time</span>
+        <p class="body">A fresh session wrote a test for a case the change might get wrong. Once its test did fail, but the model ran out of time fixing it. The review tripled the time per ticket, both models were stopped by the speed rule after four tickets, and in ten minutes there isn't room for it.</p>
+      </div>
+    </div>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Model</th><th>Setup</th><th class="n">Passed</th><th class="n">Typical ticket</th><th>Note</th></tr></thead>
+      <tbody>
+        {dd.modes.map((m) => (
+          <tr>
+            <td><strong>{ddName[m.model]}</strong></td>
+            <td class="t-mono">{m.mode}</td>
+            <td class="n">{m.passed}/{m.attempts}</td>
+            <td class="n">{m.medianMinutes} min</td>
+            <td class="body" style="font-size: 14px;">{m.gated ? `stopped by the speed rule; ${m.capped} out of time` : m.interventions ? `the harness caught ${m.interventions}` : ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table></div>
+    <p class="body" style="margin: 0; max-width: 760px;">One run of ten tickets per setup, so a difference of one or two tickets is noise: the harness-check runs scored higher mostly on tickets where the harness never stepped in. Haiku, as a reference, passed all ten in about a minute each. <strong>What we'd use:</strong> KAT-Coder in OpenCode, with the harness re-running the checks, for small jobs you'll look at anyway. Anything that matters gets a review from a cloud model or from you, because the local model's "done" tells you nothing.</p>
   </section>
 
   <section class="wrap section stack" style="gap: 32px; padding-bottom: 24px;" aria-labelledby="qwen4">
@@ -341,6 +412,11 @@ const projects = [
 
 <style>
   :global(.site) { --cloud: #D9480F; }
+  .tbl { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .tbl th { text-align: left; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ink-muted); text-transform: uppercase; padding: 10px 12px; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+  .tbl td { padding: 12px; border-bottom: 1px solid var(--accent-rule); vertical-align: top; }
+  .tbl .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; max-width: 100%; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px; }
   .stat { display: flex; flex-direction: column; gap: 10px; border-top: 2px solid var(--ink); padding-top: 20px; }
   .stat .num { font-family: var(--font-display); font-stretch: var(--stretch-display); font-weight: 800; font-size: clamp(72px, 9vw, 112px); line-height: 0.9; color: var(--accent); }
