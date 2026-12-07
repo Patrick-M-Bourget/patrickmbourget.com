@@ -162,6 +162,46 @@
    "medianCapShare": 0.64,
    "peakGb": 21.0,
    "minFreePct": 28
+  },
+  {
+   "model": "inkling",
+   "name": "Inkling 2 Mini",
+   "kind": "local",
+   "config": "Q4_K_M \u00b7 Splash 1.7.6 (DFlash2 speculative decoding)",
+   "params": "~26B MoE",
+   "harness": "OpenCode",
+   "label": "r1",
+   "passed": 15,
+   "attempts": 16,
+   "lo": 0.7167073163197013,
+   "hi": 0.9888809426916687,
+   "medianMinutes": 1.2,
+   "totalMinutes": 20,
+   "capped": 0,
+   "gated": false,
+   "medianCapShare": 0.12,
+   "peakGb": 23.0,
+   "minFreePct": 14
+  },
+  {
+   "model": "inkling",
+   "name": "Inkling 2 Mini",
+   "kind": "local",
+   "config": "Q4_K_M \u00b7 Splash 1.7.6 (DFlash2 speculative decoding)",
+   "params": "~26B MoE",
+   "harness": "Hermes Agent",
+   "label": "r1",
+   "passed": 15,
+   "attempts": 16,
+   "lo": 0.7167073163197013,
+   "hi": 0.9888809426916687,
+   "medianMinutes": 1.2,
+   "totalMinutes": 20,
+   "capped": 0,
+   "gated": false,
+   "medianCapShare": 0.12,
+   "peakGb": 23.0,
+   "minFreePct": 14
   }
  ]
 }

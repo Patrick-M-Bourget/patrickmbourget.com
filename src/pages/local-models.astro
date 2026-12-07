@@ -46,7 +46,7 @@ const sonnetNew = wave2.entries.find((e) => e.model === 'sonnet')!;
 const haikuNew = wave2.entries.find((e) => e.model === 'haiku')!;
 const totalTickets = data.tasks.length + wave2.tasks.length + quick.tasks.length + dd.quick2Tasks;
 // ---- new models, tested 7 Dec (one run each; Qwen4 rerun the same day for comparison) ----
-const freshOrder = ['minicpm5', 'flint3', 'flint', 'qwen4'];
+const freshOrder = ['inkling', 'minicpm5', 'flint3', 'flint', 'qwen4'];
 const freshRows = [...fresh.entries].sort((a, b) => freshOrder.indexOf(a.model) - freshOrder.indexOf(b.model) || a.harness.localeCompare(b.harness));
 const freshOutcome = (e: (typeof fresh.entries)[number]) =>
   !e.gated ? `all ${fresh.tickets}` : e.medianCapShare > 0.5 ? `stopped by the speed rule after ${e.attempts}` : `stopped after ${e.attempts}`;
@@ -153,10 +153,10 @@ const projects = [
 
   <section class="wrap section stack" style="gap: 24px;" aria-labelledby="fresh">
     <div class="section-head">
-      <h2 id="fresh" class="t-h2">New this week</h2>
+      <h2 id="fresh" class="t-h2">New on the bench</h2>
       <span class="t-mono">ten-minute test · tested 7 Dec · one run each · both harnesses</span>
     </div>
-    <p class="t-lede" style="margin: 0; max-width: 820px;">Two open models came out since Qwen4: Recursive's Flint v1.1, built for coding agents, and OpenBMB's MiniCPM5. Each took the ten-minute test in both agent harnesses, Flint at 4 and 3 bits, and Qwen4 ran again the same day for comparison. Neither new model cleared the speed rule. Flint gets things right, 14 of 16 across both sizes, but reasons at length before it acts, so a typical ticket took 6 to 10 minutes. MiniCPM5 is the lightest at 11 GB. In Hermes it was quick on the arcade tickets, then slowed down and missed on Ledger and Pantry; in OpenCode it ran out of time on three of four. Qwen4 is still the only one of the three to finish the whole set.</p>
+    <p class="t-lede" style="margin: 0; max-width: 820px;">Three models took the ten-minute test for the first time, in both agent harnesses, and Qwen4 ran again the same day for comparison. One stands out: <strong>Inkling 2 Mini</strong> from Thinking Machines passed 15 of 16 in each harness at about a minute a ticket, the best local result on this test so far and level with KAT-Coder on speed. Its one miss was the chicken broth ticket every local model fails. Of the two models released since Qwen4, Recursive's Flint v1.1, built for coding agents, gets things right (14 of 16 across a 4-bit and a 3-bit build) but reasons at length, so a typical ticket took 6 to 10 minutes. OpenBMB's MiniCPM5 is the lightest at 11 GB. In Hermes it was quick on the arcade tickets, then slowed down and missed on Ledger and Pantry; in OpenCode it ran out of time on three of four.</p>
     <div class="scroll"><table class="tbl">
       <thead><tr><th>Model</th><th>Harness</th><th class="n">Passed</th><th class="n">Typical ticket</th><th class="n">Peak memory</th><th>How far it got</th></tr></thead>
       <tbody>
@@ -172,7 +172,7 @@ const projects = [
         ))}
       </tbody>
     </table></div>
-    <p class="body" style="margin: 0; max-width: 820px;">One run each, so a ticket or two either way is noise. A model is stopped once its typical ticket uses more than half the 10-minute cap; Qwen4 missed that in Hermes by a hair (51%). Peak memory is the model server at its largest. Flint's 4-bit build (25 GB) left 2 to 6% of the Mac's memory free; the 3-bit build left about 28% and scored the same, so it's the one to use. Inkling 2 Mini is next.</p>
+    <p class="body" style="margin: 0; max-width: 820px;">One run each, so a ticket or two either way is noise. A model is stopped once its typical ticket uses more than half the 10-minute cap; Qwen4 missed that in Hermes by a hair (51%). Peak memory is the model server at its largest. Flint's 4-bit build (25 GB) left 2 to 6% of the Mac's memory free; the 3-bit build left about 28% and scored the same, so it's the one to use. Inkling ran on Splash with its DFlash2 draft, as KAT-Coder and Qwen3.6 do; the others on llama.cpp.</p>
   </section>
 
   <section class="band-wash" aria-labelledby="daily">
