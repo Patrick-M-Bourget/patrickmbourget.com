@@ -172,7 +172,7 @@ const projects = [
         ))}
       </tbody>
     </table></div>
-    <p class="body" style="margin: 0; max-width: 820px;">One run each, so a ticket or two either way is noise. A model is stopped once its typical ticket uses more than half the 10-minute cap; Qwen4 missed that in Hermes by a hair (51%). Peak memory is the model server at its largest. Flint's 4-bit build (25 GB) left 2 to 6% of the Mac's memory free; the 3-bit build left about 28% and scored the same, so it's the one to use. Inkling ran on Splash with its DFlash2 draft, as KAT-Coder and Qwen3.6 do; the others on llama.cpp.</p>
+    <p class="body" style="margin: 0; max-width: 820px;">One run each, so a ticket or two either way is noise. A model is stopped once its typical ticket uses more than two-thirds of the cap. These runs were made under the old line, half the cap, so Qwen4 (51%), MiniCPM5 (55%) and the 3-bit Flint (64%) in Hermes would have kept going under today's rule. Peak memory is the model server at its largest. Flint's 4-bit build (25 GB) left 2 to 6% of the Mac's memory free; the 3-bit build left about 28% and scored the same, so it's the one to use. Inkling ran on Splash with its DFlash2 draft, as KAT-Coder and Qwen3.6 do; the others on llama.cpp.</p>
   </section>
 
   <section class="band-wash" aria-labelledby="daily">
