@@ -202,6 +202,46 @@
    "medianCapShare": 0.12,
    "peakGb": 23.0,
    "minFreePct": 14
+  },
+  {
+   "model": "gemma4",
+   "name": "Gemma 4 26B-A4B",
+   "kind": "local",
+   "config": "UD-Q4_K_XL \u00b7 llama.cpp b13023",
+   "params": "26B MoE, 4B active",
+   "harness": "OpenCode",
+   "label": "r1",
+   "passed": 4,
+   "attempts": 4,
+   "lo": 0.5100999795960008,
+   "hi": 1,
+   "medianMinutes": 8.9,
+   "totalMinutes": 31,
+   "capped": 1,
+   "gated": true,
+   "medianCapShare": 0.9,
+   "peakGb": 20.0,
+   "minFreePct": 17
+  },
+  {
+   "model": "gemma4",
+   "name": "Gemma 4 26B-A4B",
+   "kind": "local",
+   "config": "UD-Q4_K_XL \u00b7 llama.cpp b13023",
+   "params": "26B MoE, 4B active",
+   "harness": "Hermes Agent",
+   "label": "r1",
+   "passed": 12,
+   "attempts": 16,
+   "lo": 0.5050123107060135,
+   "hi": 0.8981809801576265,
+   "medianMinutes": 5.3,
+   "totalMinutes": 93,
+   "capped": 3,
+   "gated": false,
+   "medianCapShare": 0.53,
+   "peakGb": 21.0,
+   "minFreePct": 18
   }
  ]
 }
