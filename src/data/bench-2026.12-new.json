@@ -1,7 +1,7 @@
 {
  "set": "2026.12",
  "machine": "Apple M6 Mac, 32 GB unified memory",
- "capMinutes": 30,
+ "capMinutes": 60,
  "tasks": [
   {
    "id": "arcade-build-orchard",
@@ -100,6 +100,7 @@
    "config": "Anthropic API",
    "params": "\u2013",
    "harness": "Hermes Agent",
+   "mode": "base",
    "results": {
     "arcade-fix-paddle-tunnel": [
      {
@@ -198,6 +199,7 @@
    "config": "Anthropic API",
    "params": "\u2013",
    "harness": "Hermes Agent",
+   "mode": "base",
    "results": {
     "arcade-build-orchard": [
      {
@@ -292,12 +294,215 @@
    "peakGb": null
   },
   {
+   "model": "inkling",
+   "name": "Inkling 2 Mini",
+   "kind": "local",
+   "config": "Q4_K_M \u00b7 Splash 1.7.6 (DFlash2 speculative decoding)",
+   "params": "~26B MoE",
+   "harness": "Hermes Agent",
+   "mode": "base",
+   "results": {
+    "arcade-build-orchard": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 18.3
+     }
+    ],
+    "arcade-feature-pause": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 12.8
+     }
+    ],
+    "arcade-feature-powerups": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 15.3
+     }
+    ],
+    "arcade-fix-dropped-taps": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 5.2
+     }
+    ],
+    "arcade-fix-paddle-tunnel": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 21.7
+     }
+    ],
+    "ledger-epic-bills-forecast": [
+     {
+      "pass": false,
+      "capped": false,
+      "minutes": 29.8,
+      "milestones": "2/4"
+     }
+    ],
+    "ledger-feature-multi-currency": [
+     {
+      "pass": false,
+      "capped": false,
+      "minutes": 15.8
+     }
+    ],
+    "ledger-fix-upgrade-missing-rows": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 5.0
+     }
+    ],
+    "pantry-epic-stock": [
+     {
+      "pass": false,
+      "capped": false,
+      "minutes": 41.3,
+      "milestones": "2/4"
+     }
+    ],
+    "pantry-feature-undo-redo": [
+     {
+      "pass": false,
+      "capped": false,
+      "minutes": 16.5
+     }
+    ],
+    "pantry-fix-meal-order": [
+     {
+      "pass": false,
+      "capped": false,
+      "minutes": 6.2
+     }
+    ]
+   },
+   "passed": 6,
+   "attempts": 11,
+   "runs": 1,
+   "rate": 0.5454545454545454,
+   "lo": 0.28008775568998817,
+   "hi": 0.7872904245601196,
+   "medianMinutes": 15.8,
+   "totalMinutes": 188,
+   "minutesPerSolved": 31.3,
+   "medianToolCalls": 55,
+   "peakGb": 23.0
+  },
+  {
+   "model": "inkling",
+   "name": "Inkling 2 Mini",
+   "kind": "local",
+   "config": "Q4_K_M \u00b7 Splash 1.7.6 (DFlash2 speculative decoding)",
+   "params": "~26B MoE",
+   "harness": "OpenCode",
+   "mode": "base",
+   "results": {
+    "arcade-build-orchard": [
+     {
+      "pass": true,
+      "capped": true,
+      "minutes": 45.0
+     }
+    ],
+    "arcade-feature-pause": [
+     {
+      "pass": false,
+      "capped": false,
+      "minutes": 10.9
+     }
+    ],
+    "arcade-feature-powerups": [
+     {
+      "pass": false,
+      "capped": false,
+      "minutes": 18.6
+     }
+    ],
+    "arcade-fix-dropped-taps": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 5.4
+     }
+    ],
+    "arcade-fix-paddle-tunnel": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 23.4
+     }
+    ],
+    "ledger-epic-bills-forecast": [
+     {
+      "pass": false,
+      "capped": false,
+      "minutes": 19.8,
+      "milestones": "3/4"
+     }
+    ],
+    "ledger-feature-multi-currency": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 18.4
+     }
+    ],
+    "ledger-fix-upgrade-missing-rows": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 6.0
+     }
+    ],
+    "pantry-epic-stock": [
+     {
+      "pass": false,
+      "capped": false,
+      "minutes": 27.5,
+      "milestones": "2/4"
+     }
+    ],
+    "pantry-feature-undo-redo": [
+     {
+      "pass": false,
+      "capped": false,
+      "minutes": 18.0
+     }
+    ],
+    "pantry-fix-meal-order": [
+     {
+      "pass": true,
+      "capped": false,
+      "minutes": 5.4
+     }
+    ]
+   },
+   "passed": 6,
+   "attempts": 11,
+   "runs": 1,
+   "rate": 0.5454545454545454,
+   "lo": 0.28008775568998817,
+   "hi": 0.7872904245601196,
+   "medianMinutes": 18.4,
+   "totalMinutes": 198,
+   "minutesPerSolved": 33.1,
+   "medianToolCalls": 53,
+   "peakGb": 23.0
+  },
+  {
    "model": "qwen4",
    "name": "Qwen4 35B-A3B",
    "kind": "local",
    "config": "Q4_K_M \u00b7 llama.cpp b13023",
    "params": "35B MoE, 3B active",
    "harness": "OpenCode",
+   "mode": "base",
    "results": {
     "arcade-build-orchard": [
      {
@@ -398,6 +603,7 @@
    "config": "Q4_K_M \u00b7 Splash 1.7.6 (DFlash2 speculative decoding)",
    "params": "35B MoE, 3B active",
    "harness": "OpenCode",
+   "mode": "base",
    "results": {
     "arcade-build-orchard": [
      {
@@ -498,6 +704,7 @@
    "config": "Q4_K_M \u00b7 Splash 1.7.6 (DFlash2 speculative decoding)",
    "params": "35B MoE, 3B active",
    "harness": "Hermes Agent",
+   "mode": "base",
    "results": {
     "arcade-build-orchard": [
      {
