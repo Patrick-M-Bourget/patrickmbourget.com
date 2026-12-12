@@ -7,7 +7,7 @@
  */
 
 /** While true the page carries a draft banner, is kept out of search and out of the sitemap. Set false to go live. */
-export const pluginsDraft = true;
+export const pluginsDraft = false;
 
 export type Platform = 'macOS' | 'Windows';
 

@@ -4,6 +4,7 @@ import Tape from '../components/Tape.astro';
 import { plugins, formats, pluginsDraft, type Download } from '../data/plugins';
 
 const ready = plugins.filter((p) => p.status === 'Pre-release');
+const anyDownload = plugins.some((p) => p.downloads.some((d) => d.href));
 const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 const platformLabel = (d: Download) => (d.platform === 'macOS' ? 'Mac' : 'Windows');
 ---
@@ -21,11 +22,19 @@ const platformLabel = (d: Download) => (d.platform === 'macOS' ? 'Mac' : 'Window
       </div>
     </div>
   )}
+  {!anyDownload && (
+    <div class="band-wash">
+      <div class="wrap draft-note" role="note">
+        <span class="t-mono" style="color: var(--accent);">COMING SOON</span>
+        <span>The first downloads aren't out yet. I'm building these in public, so this page shows where each plugin stands. <a href="#download">Leave your email</a> and I'll send you the free download when it's ready.</span>
+      </div>
+    </div>
+  )}
 
   <section class="wrap split" style="padding-block: 40px 56px; align-items: end;">
     <h1 class="t-display">Plugins</h1>
     <div class="stack" style="gap: 40px;">
-      <p class="t-lede">Five audio plugins I build as one suite, free to download. They share one engine library, one look and one way of working, so once you know one, you know them all.</p>
+      <p class="t-lede">Five audio plugins I'm building in public as one suite, free to download. They share one engine library, one look and one way of working, so once you know one, you know them all.</p>
       <Tape
         style="transform: rotate(-1.2deg); align-self: flex-start;"
         rows={[
@@ -67,12 +76,19 @@ const platformLabel = (d: Download) => (d.platform === 'macOS' ? 'Mac' : 'Window
           </ul>
           {p.presets > 0 && <p class="t-mono" style="margin: 0;">{p.presets} factory presets · undo, redo and A/B compare</p>}
           <div class="row-actions">
-            {p.downloads.map((d) =>
-              d.href ? (
-                <a href={d.href} class="btn btn-primary">Free download for {platformLabel(d)}</a>
-              ) : (
-                <span class="btn btn-soon" aria-disabled="true">{platformLabel(d)} · coming soon</span>
-              ),
+            {p.downloads.some((d) => d.href) ? (
+              p.downloads.map((d) =>
+                d.href ? (
+                  <a href={d.href} class="btn btn-primary">Free download for {platformLabel(d)}</a>
+                ) : (
+                  <span class="btn btn-soon" aria-disabled="true">{platformLabel(d)} · coming soon</span>
+                ),
+              )
+            ) : (
+              <>
+                <a href="#download" class="btn btn-primary">{p.status === 'In development' ? 'Tell me when it’s out' : 'Get it free'}</a>
+                <span class="t-mono soon-note">Mac and Windows · {p.status === 'In development' ? 'in development' : 'coming soon'}</span>
+              </>
             )}
           </div>
         </div>
@@ -94,6 +110,17 @@ const platformLabel = (d: Download) => (d.platform === 'macOS' ? 'Mac' : 'Window
         <h2 id="dl-title" class="t-h2">Free download</h2>
         <span class="t-mono" style="color: var(--night-muted);">{formats.join(' · ')}</span>
       </div>
+      <form class="signup stack-sm" method="post" action="/api/signup" id="signup-form" novalidate>
+        <label for="signup-email" class="t-h4" style="margin: 0;">Enter your email for the free download</label>
+        <div class="signup-row">
+          <input id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="you@example.com" aria-describedby="signup-note signup-status" />
+          <input type="hidden" name="plugin" value="all" />
+          <div class="hp" aria-hidden="true"><label>Company <input name="company" type="text" tabindex="-1" autocomplete="off" /></label></div>
+          <button type="submit" class="btn btn-primary">Get the free download</button>
+        </div>
+        <p id="signup-status" class="signup-status" role="status" aria-live="polite"></p>
+        <p id="signup-note" class="signup-note">I'll only use your email to send you the download link when the plugins are ready. Reply to that email any time to be taken off the list.</p>
+      </form>
       <div class="dl-table" role="table" aria-label="Downloads">
         <div class="dl-row dl-head" role="row">
           <span role="columnheader">Plugin</span>
@@ -125,12 +152,56 @@ const platformLabel = (d: Download) => (d.platform === 'macOS' ? 'Mac' : 'Window
         </div>
         <div class="stack-sm">
           <h3 class="t-mono" style="color: var(--accent-on-dark); margin: 0; text-transform: uppercase;">One suite</h3>
-          <p style="margin: 0; color: var(--night-muted);">{words[ready.length] ?? ready.length} plugins are in pre-release, and reverb1 is on the bench. All of them are built on plugkit, the shared library that keeps their sound, controls and look in step.</p>
+          <p style="margin: 0; color: var(--night-muted);">{words[ready.length] ?? ready.length} plugins are in pre-release, and reverb1 is on the bench. All of them are built on one shared engine library that keeps their sound, controls and look in step.</p>
         </div>
       </div>
     </div>
   </section>
 </Base>
+
+<script>
+  const form = document.getElementById('signup-form') as HTMLFormElement | null;
+  const status = document.getElementById('signup-status');
+  const email = document.getElementById('signup-email') as HTMLInputElement | null;
+  const messages: Record<string, string> = {
+    ok: "You're on the list. I'll email you the download when it's ready.",
+    invalid: 'That email address doesn’t look right. Can you check it?',
+    error: 'Something went wrong on my side. Please try again in a moment.',
+  };
+  const show = (key: string) => {
+    if (!status) return;
+    status.textContent = messages[key] ?? messages.error;
+    status.dataset.state = key;
+  };
+  const fromRedirect = new URLSearchParams(location.search).get('signup');
+  if (fromRedirect) show(fromRedirect);
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!email || !email.value.trim() || !email.checkValidity()) {
+      show('invalid');
+      email?.focus();
+      return;
+    }
+    const button = form.querySelector('button');
+    if (button) button.disabled = true;
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      const r = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = (await r.json().catch(() => ({ result: 'error' }))).result;
+      show(result);
+      if (result === 'ok') form.reset();
+    } catch {
+      show('error');
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+</script>
 
 <style>
   .draft-note { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding-block: 14px; font-size: 15px; }
@@ -152,6 +223,20 @@ const platformLabel = (d: Download) => (d.platform === 'macOS' ? 'Mac' : 'Window
   .ph { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 20px; box-sizing: border-box; background: var(--tape); color: var(--tape-ink); font-family: var(--font-mono); }
   .ph-name { font-size: 15px; }
   .ph-sub { color: var(--tape-muted); font-size: 12px; }
+
+  .soon-note { align-self: center; color: var(--ink-muted); font-size: var(--size-mono-small); }
+  .row-actions { align-items: center; }
+
+  .signup { max-width: 640px; gap: 12px; color: var(--night-ink); }
+  .signup-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .signup input[type="email"] { flex: 1 1 260px; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--night-ink); background: transparent; color: var(--night-ink); }
+  .signup input[type="email"]::placeholder { color: var(--night-muted); }
+  .signup input[type="email"]:focus-visible { outline: 2px solid var(--accent-on-dark); outline-offset: 2px; }
+  .signup button:disabled { opacity: .6; cursor: wait; }
+  .signup-status { margin: 0; min-height: 1.4em; font-weight: 600; color: var(--accent-on-dark); }
+  .signup-status[data-state="invalid"], .signup-status[data-state="error"] { color: #FFB4A8; }
+  .signup-note { margin: 0; color: var(--night-muted); font-size: 14px; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
   .dl-table { display: flex; flex-direction: column; }
   .dl-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--night-raised); }
