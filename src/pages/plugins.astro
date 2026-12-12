@@ -11,7 +11,7 @@ const platformLabel = (d: Download) => (d.platform === 'macOS' ? 'Mac' : 'Window
   title="Plugins"
   section="plugins"
   noindex={pluginsDraft}
-  description="eq1, comp1, gate1, delay1 and reverb1: audio plugins by Patrick M. Bourget for Mac and Windows, in VST3, AU and CLAP."
+  description="eq1, comp1, gate1, delay1 and reverb1: free audio plugins by Patrick M. Bourget for Mac and Windows, in VST3, AU and CLAP."
 >
   {pluginsDraft && (
     <div class="band-wash">
@@ -25,10 +25,11 @@ const platformLabel = (d: Download) => (d.platform === 'macOS' ? 'Mac' : 'Window
   <section class="wrap split" style="padding-block: 40px 56px; align-items: end;">
     <h1 class="t-display">Plugins</h1>
     <div class="stack" style="gap: 40px;">
-      <p class="t-lede">Five audio plugins I build as one suite. They share one engine library, one look and one way of working, so once you know one, you know them all.</p>
+      <p class="t-lede">Five audio plugins I build as one suite, free to download. They share one engine library, one look and one way of working, so once you know one, you know them all.</p>
       <Tape
         style="transform: rotate(-1.2deg); align-self: flex-start;"
         rows={[
+          ['PRICE', 'Free'],
           ['FORMATS', formats.join(' · ')],
           ['MAC', 'Universal: Apple silicon and Intel'],
           ['WINDOWS', '64-bit'],
@@ -68,7 +69,7 @@ const platformLabel = (d: Download) => (d.platform === 'macOS' ? 'Mac' : 'Window
           <div class="row-actions">
             {p.downloads.map((d) =>
               d.href ? (
-                <a href={d.href} class="btn btn-primary">Download for {platformLabel(d)}</a>
+                <a href={d.href} class="btn btn-primary">Free download for {platformLabel(d)}</a>
               ) : (
                 <span class="btn btn-soon" aria-disabled="true">{platformLabel(d)} · coming soon</span>
               ),
@@ -90,7 +91,7 @@ const platformLabel = (d: Download) => (d.platform === 'macOS' ? 'Mac' : 'Window
   <section class="band-night" id="download" aria-labelledby="dl-title">
     <div class="wrap section stack" style="gap: 32px; padding-block: 72px;">
       <div class="section-head" style="border-color: var(--night-ink);">
-        <h2 id="dl-title" class="t-h2">Download</h2>
+        <h2 id="dl-title" class="t-h2">Free download</h2>
         <span class="t-mono" style="color: var(--night-muted);">{formats.join(' · ')}</span>
       </div>
       <div class="dl-table" role="table" aria-label="Downloads">
@@ -108,7 +109,7 @@ const platformLabel = (d: Download) => (d.platform === 'macOS' ? 'Mac' : 'Window
             {p.downloads.map((d) => (
               <span role="cell">
                 {d.href ? (
-                  <a href={d.href} class="btn-night">Download</a>
+                  <a href={d.href} class="btn-night">Free download</a>
                 ) : (
                   <span class="t-mono" style="color: var(--night-muted);">{p.status === 'In development' ? 'In development' : 'Coming soon'}</span>
                 )}
