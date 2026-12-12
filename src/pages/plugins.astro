@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import Tape from '../components/Tape.astro';
+import { plugins, formats, pluginsDraft, type Download } from '../data/plugins';
+
+const ready = plugins.filter((p) => p.status === 'Pre-release');
+const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+const platformLabel = (d: Download) => (d.platform === 'macOS' ? 'Mac' : 'Windows');
+---
+<Base
+  title="Plugins"
+  section="plugins"
+  noindex={pluginsDraft}
+  description="eq1, comp1, gate1, delay1 and reverb1: audio plugins by Patrick M. Bourget for Mac and Windows, in VST3, AU and CLAP."
+>
+  {pluginsDraft && (
+    <div class="band-wash">
+      <div class="wrap draft-note" role="note">
+        <span class="t-mono" style="color: var(--accent);">DRAFT · NOT LIVE</span>
+        <span>Download buttons and screenshots are placeholders until each plugin has a release.</span>
+      </div>
+    </div>
+  )}
+
+  <section class="wrap split" style="padding-block: 40px 56px; align-items: end;">
+    <h1 class="t-display">Plugins</h1>
+    <div class="stack" style="gap: 40px;">
+      <p class="t-lede">Five audio plugins I build as one suite. They share one engine library, one look and one way of working, so once you know one, you know them all.</p>
+      <Tape
+        style="transform: rotate(-1.2deg); align-self: flex-start;"
+        rows={[
+          ['FORMATS', formats.join(' · ')],
+          ['MAC', 'Universal: Apple silicon and Intel'],
+          ['WINDOWS', '64-bit'],
+        ]}
+      />
+    </div>
+  </section>
+
+  <nav class="wrap" aria-label="Plugins in the suite">
+    <ul class="suite">
+      {plugins.map((p) => (
+        <li>
+          <a href={`#${p.slug}`} class="stack-sm suite-item" style="gap: 6px;">
+            <span class="t-mono" style="font-size: 12px; text-transform: uppercase;">{p.kind}</span>
+            <span class="t-h4">{p.name}</span>
+            <span class="muted" style="font-size: 14px;">{p.tagline}</span>
+            <span class={`status ${p.status === 'In development' ? 'status-dev' : ''}`}>{p.status}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="wrap" style="padding-top: 56px;">
+    {plugins.map((p, i) => (
+      <section id={p.slug} class="plugin" aria-labelledby={`t-${p.slug}`}>
+        <div class="stack plugin-text">
+          <div class="stack-sm" style="gap: 8px;">
+            <span class="t-mono" style="text-transform: uppercase;">{String(i + 1).padStart(2, '0')} · {p.kind} · {p.status}</span>
+            <h2 id={`t-${p.slug}`} class="t-h2">{p.name}</h2>
+          </div>
+          <p class="t-lede">{p.blurb}</p>
+          <ul class="features body">
+            {p.features.map((f) => <li>{f}</li>)}
+          </ul>
+          {p.presets > 0 && <p class="t-mono" style="margin: 0;">{p.presets} factory presets · undo, redo and A/B compare</p>}
+          <div class="row-actions">
+            {p.downloads.map((d) =>
+              d.href ? (
+                <a href={d.href} class="btn btn-primary">Download for {platformLabel(d)}</a>
+              ) : (
+                <span class="btn btn-soon" aria-disabled="true">{platformLabel(d)} · coming soon</span>
+              ),
+            )}
+          </div>
+        </div>
+        {p.image ? (
+          <img src={p.image} alt={`${p.name} plugin window`} width="720" height="450" loading="lazy" class="shot" />
+        ) : (
+          <div class="shot ph" role="img" aria-label={`${p.name} screenshot coming`}>
+            <span class="ph-name">{p.name}</span>
+            <span class="ph-sub">Screenshot coming</span>
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
+
+  <section class="band-night" id="download" aria-labelledby="dl-title">
+    <div class="wrap section stack" style="gap: 32px; padding-block: 72px;">
+      <div class="section-head" style="border-color: var(--night-ink);">
+        <h2 id="dl-title" class="t-h2">Download</h2>
+        <span class="t-mono" style="color: var(--night-muted);">{formats.join(' · ')}</span>
+      </div>
+      <div class="dl-table" role="table" aria-label="Downloads">
+        <div class="dl-row dl-head" role="row">
+          <span role="columnheader">Plugin</span>
+          <span role="columnheader">Mac</span>
+          <span role="columnheader">Windows</span>
+        </div>
+        {plugins.map((p) => (
+          <div class="dl-row" role="row">
+            <span role="cell" class="stack-sm" style="gap: 2px;">
+              <span style="font-weight: 600;">{p.name}</span>
+              <span style="color: var(--night-muted); font-size: 14px;">{p.kind}</span>
+            </span>
+            {p.downloads.map((d) => (
+              <span role="cell">
+                {d.href ? (
+                  <a href={d.href} class="btn-night">Download</a>
+                ) : (
+                  <span class="t-mono" style="color: var(--night-muted);">{p.status === 'In development' ? 'In development' : 'Coming soon'}</span>
+                )}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div class="split" style="gap: 24px 56px;">
+        <div class="stack-sm">
+          <h3 class="t-mono" style="color: var(--accent-on-dark); margin: 0; text-transform: uppercase;">Requirements</h3>
+          <p style="margin: 0; color: var(--night-muted);">macOS on Apple silicon or Intel, or 64-bit Windows. Any host that loads VST3, AU or CLAP, or run each plugin on its own as a standalone app.</p>
+        </div>
+        <div class="stack-sm">
+          <h3 class="t-mono" style="color: var(--accent-on-dark); margin: 0; text-transform: uppercase;">One suite</h3>
+          <p style="margin: 0; color: var(--night-muted);">{words[ready.length] ?? ready.length} plugins are in pre-release, and reverb1 is on the bench. All of them are built on plugkit, the shared library that keeps their sound, controls and look in step.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .draft-note { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding-block: 14px; font-size: 15px; }
+
+  .suite { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .suite li + li { border-left: 1px solid var(--rule); }
+  .suite-item { height: 100%; box-sizing: border-box; padding: 20px 16px 24px; text-decoration: none; transition: background .15s ease; }
+  .suite-item:hover { background: #F5F5F3; }
+  .status { align-self: flex-start; margin-top: 6px; font-family: var(--font-mono); font-size: var(--size-mono-small); padding: 3px 8px; background: var(--accent-wash); color: var(--accent); }
+  .status-dev { background: var(--tape); color: var(--tape-ink); }
+
+  .plugin { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px 64px; align-items: start; padding-block: 56px 88px; border-top: 1px solid var(--ink); scroll-margin-top: 24px; }
+  .plugin:nth-of-type(even) .plugin-text { order: 2; }
+  .features { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 6px; }
+  .features li::marker { color: var(--accent); }
+  .btn-soon { color: var(--ink-muted); border-color: var(--rule); cursor: default; }
+
+  .shot { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--night); }
+  .ph { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 20px; box-sizing: border-box; background: var(--tape); color: var(--tape-ink); font-family: var(--font-mono); }
+  .ph-name { font-size: 15px; }
+  .ph-sub { color: var(--tape-muted); font-size: 12px; }
+
+  .dl-table { display: flex; flex-direction: column; }
+  .dl-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--night-raised); }
+  .dl-head { font-family: var(--font-mono); font-size: var(--size-mono); color: var(--night-muted); text-transform: uppercase; border-top: 0; padding-top: 0; }
+  .dl-row .btn-night { display: inline-block; text-decoration: none; }
+
+  @media (max-width: 820px) {
+    .plugin { grid-template-columns: 1fr; padding-block: 40px 64px; }
+    .plugin:nth-of-type(even) .plugin-text { order: 0; }
+    .suite li + li { border-left: 0; border-top: 1px solid var(--rule); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .suite-item { transition: none; }
+  }
+</style>
